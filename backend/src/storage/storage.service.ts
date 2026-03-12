@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { join } from 'path/win32';
+import { join } from 'path';
 import {
   CategoryEntity,
   DbSchema,
