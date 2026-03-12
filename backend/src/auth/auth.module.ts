@@ -6,18 +6,19 @@ import { PromptAuthGuard } from './prompt-auth.guard';
 import { JwtModule } from '@nestjs/jwt/dist/jwt.module';
 import { PassportModule } from '@nestjs/passport/dist/passport.module';
 import { StorageModule } from 'src/storage/storage.module';
+import { JwtStrategy } from './jwt.strategy';
 
 @Module({
   imports: [
     PassportModule.register({ defaultStrategy: 'jwt' }),
     JwtModule.register({
-      secret: process.env.JWT_SECRET ?? '',
+      secret: process.env.JWT_SECRET ?? 'promptly-secret',
       signOptions: { expiresIn: '7d' },
     }),
     StorageModule,
   ],
   controllers: [AuthController],
-  providers: [AuthService, JwtAuthGuard, PromptAuthGuard],
+  providers: [AuthService, JwtAuthGuard, PromptAuthGuard, JwtStrategy],
   exports: [AuthService, JwtAuthGuard, PromptAuthGuard],
 })
 export class AuthModule {}
