@@ -30,7 +30,10 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     providePrimeNG({
       theme: {
-        preset: promptlyPreset
+        preset: promptlyPreset,
+        options: {
+          darkModeSelector: '.dark-mode',
+        }
       }
     })
   ]

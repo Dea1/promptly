@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { NgOptimizedImage } from "@angular/common";
 import { Button } from 'primeng/button';
 
@@ -8,4 +8,11 @@ import { Button } from 'primeng/button';
   templateUrl: './navbar.html',
   styleUrl: './navbar.scss',
 })
-export class Navbar {}
+export class Navbar {
+  isDark = signal(false);
+  
+  toggleDarkMode() {
+    this.isDark.update(value => !value);
+    document.documentElement.classList.toggle('dark-mode', this.isDark());
+  }
+}
