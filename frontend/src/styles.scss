@@ -1,3 +1,28 @@
 /* You can add global styles to this file, and also import other style files */
 @import 'primeflex/primeflex.css';
 @import 'primeicons/primeicons.css';
+
+.container {
+    max-width: 50rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+.p-inputtext.ng-invalid.ng-touched,
+.p-textarea.ng-invalid.ng-touched,
+.p-select.ng-invalid.ng-touched {
+    border-color: var(--p-inputtext-invalid-border-color);
+}
+
+.invalid-feedback {
+    display:none;
+    color: var(--p-red-600);
+}
+
+.ng-invalid.ng-dirty + .invalid-feedback,
+.ng-invalid.ng-touched + .invalid-feedback {
+    display:block;
+    color: var(--p-red-600);
+}
