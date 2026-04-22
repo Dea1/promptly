@@ -1,8 +1,11 @@
 import {
   Body,
   Controller,
+  Delete,
   ForbiddenException,
   Get,
+  HttpCode,
+  HttpStatus,
   NotFoundException,
   Param,
   ParseIntPipe,
@@ -162,6 +165,31 @@ export class PromptsController {
     this.storageService.saveDb(db);
 
     return buildPromptDto(prompt, db, this.storageService, user.id);
+  }
+
+  @UseGuards(PromptAuthGuard)
+  @Delete(':id')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Delete a prompt' })
+  @ApiResponse({ status: 204, description: 'Prompt deleted successfully' })
+  @ApiResponse({ status: 401, description: 'Unauthorized' })
+  @ApiResponse({ status: 403, description: 'Forbidden - not the prompt owner' })
+  @ApiResponse({ status: 404, description: 'Prompt not found' })
+  delete(
+    @Param('id', ParseIntPipe) id: number,
+    @CurrentUser() user: UserEntity,
+  ): void {
+    const db = this.storageService.getDb();
+    const prompt = this.storageService.getPromptById(db, id);
+    if (!prompt) throw new NotFoundException('Prompt not found');
+    
+    const isSystemUser = user.id === 1;
+    if (!isSystemUser && prompt.userId !== user.id) {
+      throw new ForbiddenException('You can only delete your own prompts');
+    }
+    this.storageService.deletePrompt(db, id);
+    this.storageService.saveDb(db);
   }
 
   @UseGuards(PromptAuthGuard)

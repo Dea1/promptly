@@ -119,4 +119,9 @@ export class StorageService {
       db.votes.splice(index, 1);
     }
   }
+
+  deletePrompt(db: DbSchema, promptId: number): void {
+    db.prompts = db.prompts.filter((prompt) => prompt.id !== promptId);
+    db.votes = db.votes.filter((v) => v.promptId !== promptId);
+  }
 }
