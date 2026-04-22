@@ -7,7 +7,7 @@
       </div>
     </div>
     <div class="flex gap-2">
-      <p-button icon="pi pi-pencil" label="Edit" size="small" [text]="true"></p-button>
+      <p-button [routerLink]="['/prompts', prompt().id, 'edit']" icon="pi pi-pencil" label="Edit" size="small" [text]="true"></p-button>
       <p-button icon="pi pi-copy" label="Copier" size="small" [text]="true" (onClick)="copyToClipboard()"></p-button>
     </div>
   </div>
