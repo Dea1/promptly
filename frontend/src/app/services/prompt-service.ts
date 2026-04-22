@@ -9,13 +9,25 @@ import { environment } from '../../environments/environment';
 })
 export class PromptService {
   httpClient = inject(HttpClient);
-  apiUrl = environment.apiUrl + 'prompts/';
+  apiUrl = environment.apiUrl + 'prompts';
 
   getPrompts(): Observable<Prompt[]> {
     return this.httpClient.get<Prompt[]>(this.apiUrl);
   }
 
+  getPrompt(promptId: number): Observable<Prompt> {
+    return this.httpClient.get<Prompt>(`${this.apiUrl}/${promptId}`);
+  }
+
   createPrompt(prompt: { title: string; content: string; categoryId: number }): Observable<Prompt> {
     return this.httpClient.post<Prompt>(this.apiUrl, prompt);
+  }
+
+  updatePrompt(promptId: number, prompt: { title: string; content: string; categoryId: number }): Observable<Prompt> {
+    return this.httpClient.put<Prompt>(`${this.apiUrl}/${promptId}`, prompt);
+  }
+  
+  deletePrompt(promptId: number): Observable<void> {
+    return this.httpClient.delete<void>(`${this.apiUrl}/${promptId}`);
   }
 }
