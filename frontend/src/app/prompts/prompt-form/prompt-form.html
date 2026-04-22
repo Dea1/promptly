@@ -1,0 +1,28 @@
+<p-card>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="field">
+            <label for="title">Title</label>
+            <input formControlName="title" type="text" id="title" name="title" pInputText class="w-full">
+        </div>
+        <div class="field">
+            <label for="content">Content</label>
+            <textarea formControlName="content" type="text" id="content" name="content" pTextarea class="w-full">
+            </textarea>
+        </div>
+        <div class="field">
+            <label for="category">Category</label>
+            <p-select 
+                formControlName="categoryId"
+                inputId="category" 
+                class="w-full" 
+                optionValue="id" 
+                optionLabel="name"
+                [options]="categories()">
+            </p-select>
+        </div>
+        <div class="flex justify-content-end gap-2">
+            <p-button routerLink="/" label="Cancel" severity="secondary"/>
+            <p-button label="Create" type="submit" />
+        </div>
+    </form>
+</p-card>
