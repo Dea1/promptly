@@ -1,9 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Button } from 'primeng/button';
 import { Card } from 'primeng/card';
 import { InputText } from 'primeng/inputtext';
 import { Password } from 'primeng/password';
+import { AuthService } from '../../../services/auth-service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-auth-form',
@@ -13,6 +15,8 @@ import { Password } from 'primeng/password';
 })
 export class AuthForm {
   mode = signal<'login' | 'register'>('login');
+  authSercvice = inject(AuthService);
+  router = inject(Router);
   
   authForm = new FormGroup({
     username: new FormControl('', {
@@ -44,10 +48,14 @@ export class AuthForm {
   }
 
   login(username: string, password: string): void {
-    // Handle login logic here
+    this.authSercvice.login(username, password).subscribe(() => {
+      void this.router.navigate(['/']);
+    });
   }
 
   register(username: string, password: string): void {
-    // Handle registration logic here
+    this.authSercvice.register(username, password).subscribe(() => {
+      void this.router.navigate(['/']);
+    });
   }
 }
