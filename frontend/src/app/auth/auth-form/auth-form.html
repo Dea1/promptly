@@ -1,1 +1,24 @@
-<p>auth-form works!</p>
+<p-card [header]="mode() === 'login' ? 'Connexion' : 'Register'">
+    <form [formGroup]="authForm" (ngSubmit)="submit()">
+        <div class="field">
+            <label for="username">Username</label>
+            <input id="username" class="w-full" formControlName="username" type="text" pInputText/>
+            <small class="invalid-feedback">The username is required</small>
+        </div>
+
+        <div class="field">
+            <label for="password">Password</label>
+            <p-password inputId="password" class="w-full" inputStyleClass="w-full" formControlName="password"/>            <small class="invalid-feedback">The password is required</small>
+            <small class="invalid-feedback">The password is required and must be at least 6 characters long</small>
+        </div>
+        <div class="flex gap-2 justify-content-end">
+            <p-button 
+                severity="secondary"
+                (onClick)="toggleMode()"
+                [label]="mode() === 'login' ? 'Create an account' : 'Log in to your account'" />
+            <p-button 
+                type="submit"
+                [label]="mode() === 'login' ? 'Connection' : 'Create an account'" />
+        </div>
+    </form>
+</p-card>
