@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { Prompt } from '../prompts/prompt.model';
+import { Prompt } from '../models/prompt.model';
 import { Observable } from 'rxjs/internal/Observable';
 import { environment } from '../../environments/environment';
 

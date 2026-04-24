@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { Prompt } from '../prompt.model';
+import { Prompt } from '../../models/prompt.model';
 import { Button } from 'primeng/button';
 import { Textarea } from 'primeng/textarea';
 import { Tag } from 'primeng/tag';

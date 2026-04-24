@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { environment } from '../../environments/environment';
-import { Category } from '../prompts/category.model';
+import { Category } from '../models/category.model';
 
 
 @Injectable({
