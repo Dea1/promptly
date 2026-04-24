@@ -4,14 +4,22 @@
             <img ngSrc="/logo.png" alt="Promptly Logo" width="60" height="60"/>
             Promptly
         </a>
-        <div class="flex gap-2">
-            <p-button 
+        <div class="flex align-items-center gap-2">
+            @if (authService.currentUser(); as currentUser) {
+                <span class="text-sm text-color-secondary">Hello, {{ currentUser.username }}</span>
+                <p-button 
+                    label="Logout"
+                    severity="secondary"
+                    size="small"/>
+            } @else {
+                 <p-button 
                       routerLink="/auth"
                       label="Connection"
                       severity="secondary"
                       size="small"
-            />
-                
+                />
+            }
+               
             <p-button 
                       [icon]="isDark() ? 'pi pi-sun' : 'pi pi-moon'"
                       severity="secondary"
