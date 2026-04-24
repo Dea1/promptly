@@ -3,12 +3,14 @@ import { Card } from 'primeng/card';
 import { InputText } from 'primeng/inputtext';
 import { Select } from 'primeng/select';
 import { Textarea } from "primeng/textarea";
-import { CategoryService } from '../../services/category-service';
+;
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Button } from "primeng/button";
-import { PromptService } from '../../services/prompt-service';
+
 import { Router } from '@angular/router';
+import { CategoryService } from '../../../services/category-service';
+import { PromptService } from '../../../services/prompt-service';
 
 @Component({
   selector: 'app-prompt-form',

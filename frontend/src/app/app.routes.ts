@@ -1,7 +1,8 @@
 import { Routes } from '@angular/router';
-import { PromptForm } from './prompts/prompt-form/prompt-form';
-import { PromptList } from './prompts/prompt-list/prompt-list';
-import { AuthForm } from './auth/auth-form/auth-form';
+import { PromptList } from './components/prompts/prompt-list/prompt-list';
+import { PromptForm } from './components/prompts/prompt-form/prompt-form';
+import { AuthForm } from './components/auth/auth-form/auth-form';
+
 
 export const routes: Routes = [
     { path: '', redirectTo: 'prompts', pathMatch: 'full' },

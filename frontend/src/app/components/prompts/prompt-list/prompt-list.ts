@@ -1,9 +1,10 @@
 import { Component, inject} from '@angular/core';
 
 import { PromptCard } from "../prompt-card/prompt-card";
-import { PromptService } from '../../services/prompt-service';
+
 
 import { toSignal } from '@angular/core/rxjs-interop';
+import { PromptService } from '../../../services/prompt-service';
 
 @Component({
   selector: 'app-prompt-list',
