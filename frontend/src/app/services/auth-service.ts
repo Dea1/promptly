@@ -2,7 +2,7 @@ import { inject, Injectable, signal } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { CurrentUser } from '../models/current-user.model';
-import { Observable, tap } from 'rxjs';
+import { catchError, Observable, of, tap } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -12,6 +12,18 @@ export class AuthService {
   apiUrl = environment.apiUrl + 'auth';
 
   currentUser = signal<CurrentUser | undefined>(undefined);
+
+  loadCurrentUser(): Observable<CurrentUser | undefined> {
+    return this.httpClient.
+      get<CurrentUser>(`${this.apiUrl}/me`)
+      .pipe(
+        tap((user) => this.currentUser.set(user)),
+        catchError(() => {
+          this.currentUser.set(undefined);
+          return of(undefined);
+        }) 
+      );
+  }
 
   login(username: string, password: string):Observable<CurrentUser> {
     return this.httpClient
@@ -24,5 +36,11 @@ export class AuthService {
         .post<CurrentUser>(`${this.apiUrl}/register`, { username, password })
         .pipe(tap(user => this.currentUser.set(user)));
   }
-  
+
+  logout(): Observable<void|Object> {
+    return this.httpClient
+        .post(`${this.apiUrl}/logout`, {})
+        .pipe(tap(() => this.currentUser.set(undefined)));
+   
+  }
 }
