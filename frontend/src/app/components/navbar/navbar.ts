@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { NgOptimizedImage } from "@angular/common";
 import { Button } from 'primeng/button';
-import { RouterLink } from "@angular/router";
+import { Router, RouterLink } from "@angular/router";
 import { AuthService } from '../../services/auth-service';
 
 @Component({
@@ -11,11 +11,18 @@ import { AuthService } from '../../services/auth-service';
   styleUrl: './navbar.scss',
 })
 export class Navbar {
-  isDark = signal(false);
   authService = inject(AuthService);
+  router = inject(Router);
+  isDark = signal(false);
   
   toggleDarkMode() {
     this.isDark.update(value => !value);
     document.documentElement.classList.toggle('dark-mode', this.isDark());
+  }
+
+  logout() {
+    this.authService.logout().subscribe(() =>{
+      void this.router.navigate(['/']);
+    });
   }
 }
