@@ -14,33 +14,32 @@ export class AuthService {
   currentUser = signal<CurrentUser | undefined>(undefined);
 
   loadCurrentUser(): Observable<CurrentUser | undefined> {
-    return this.httpClient.
-      get<CurrentUser>(`${this.apiUrl}/me`)
+    return this.httpClient
+      .get<CurrentUser>(`${this.apiUrl}/me`, { withCredentials: true })
       .pipe(
         tap((user) => this.currentUser.set(user)),
         catchError(() => {
           this.currentUser.set(undefined);
           return of(undefined);
-        }) 
+        }),
       );
   }
 
-  login(username: string, password: string):Observable<CurrentUser> {
+  login(username: string, password: string): Observable<CurrentUser> {
     return this.httpClient
-        .post<CurrentUser>(`${this.apiUrl}/login`, { username, password })
-        .pipe(tap(user => this.currentUser.set(user)));
+      .post<CurrentUser>(`${this.apiUrl}/login`, { username, password }, { withCredentials: true })
+      .pipe(tap((user) => this.currentUser.set(user)));
   }
 
   register(username: string, password: string): Observable<CurrentUser> {
     return this.httpClient
-        .post<CurrentUser>(`${this.apiUrl}/register`, { username, password })
-        .pipe(tap(user => this.currentUser.set(user)));
+      .post<CurrentUser>(`${this.apiUrl}/register`, { username, password }, { withCredentials: true })
+      .pipe(tap((user) => this.currentUser.set(user)));
   }
 
-  logout(): Observable<void|Object> {
+  logout(): Observable<void | Object> {
     return this.httpClient
-        .post(`${this.apiUrl}/logout`, {})
-        .pipe(tap(() => this.currentUser.set(undefined)));
-   
+      .post(`${this.apiUrl}/logout`, {}, { withCredentials: true })
+      .pipe(tap(() => this.currentUser.set(undefined)));
   }
 }
