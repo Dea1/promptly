@@ -21,7 +21,7 @@ import { JwtAuthGuard } from './jwt-auth.guard';
 const COOKIE_OPTIONS = {
   httpOnly: true,
   secure: process.env.NODE_ENV === 'production',
-  sameSite: 'lax' as const,
+  sameSite: 'none' as const,
   maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
   path: '/',
 };
@@ -68,7 +68,12 @@ export class AuthController {
   @ApiOperation({ summary: 'Logout the current user' })
   @ApiResponse({ status: 201, description: 'User logged out successfully' })
   logout(@Res({ passthrough: true }) res: express.Response) {
-    res.clearCookie('token', { httpOnly: true, sameSite: 'lax', path: '/' });
+    res.clearCookie('token', {
+      httpOnly: true,
+     // secure: process.env.NODE_ENV === 'production',
+      sameSite: 'none',
+      path: '/',
+    });
     return { message: 'Logged out successfully' };
   }
 
