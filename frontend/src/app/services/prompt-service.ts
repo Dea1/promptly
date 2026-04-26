@@ -30,4 +30,12 @@ export class PromptService {
   deletePrompt(promptId: number): Observable<void> {
     return this.httpClient.delete<void>(`${this.apiUrl}/${promptId}`);
   }
+
+  upvotePrompt(promptId: number): Observable<Prompt> {
+    return this.httpClient.post<Prompt>(`${this.apiUrl}/${promptId}/upvote`, {});
+  }
+
+  downvotePrompt(promptId: number): Observable<Prompt> {
+    return this.httpClient.post<Prompt>(`${this.apiUrl}/${promptId}/downvote`, {});
+  }
 }

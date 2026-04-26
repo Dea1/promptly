@@ -24,9 +24,19 @@
   <div class="flex justify-content-between align-items-center">
     <p-tag severity="secondary" [value]="prompt().category.name"/>
     <div class="flex gap-2 align-items-center">
-      <p-button severity="secondary" icon="pi pi-thumbs-up" label="Like" size="small"></p-button>
-      <span>{{ prompt().score }}</span>
-      <p-button severity="secondary" icon="pi pi-thumbs-down" label="Unlike" size="small"></p-button>
+      <p-button [severity]="userVote() === 'upvote' ? 'primary' : 'secondary'" 
+                icon="pi pi-thumbs-up" 
+                label="Like" 
+                size="small"
+                (onClick)="upvote()"
+      />
+      <span>{{ score()}}</span>
+      <p-button [severity]="userVote() ==='downvote' ? 'primary' : 'secondary'" 
+                icon="pi pi-thumbs-down" 
+                label="Unlike" 
+                size="small" 
+                (onClick)="downvote()"
+      />
     </div>
   </div>
 </p-card>
