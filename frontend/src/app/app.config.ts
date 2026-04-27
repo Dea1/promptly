@@ -8,6 +8,7 @@ import { definePreset } from '@primeuix/themes';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { authInterceptor } from './interceptors/auth/auth-interceptor';
 import { AuthService } from './services/auth-service';
+import { MessageService } from 'primeng/api';
 
 const promptlyPreset = definePreset(Aura, {
   semantic: {
@@ -40,6 +41,7 @@ export const appConfig: ApplicationConfig = {
           darkModeSelector: '.dark-mode',
         }
       }
-    })
-  ]
+    }),
+    MessageService
+  ],
 };
