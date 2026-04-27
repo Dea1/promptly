@@ -7,6 +7,8 @@ import { Router, RouterLink } from "@angular/router";
 import { Prompt } from '../../../models/prompt.model';
 import { AuthService } from '../../../services/auth-service';
 import { PromptService } from '../../../services/prompt-service';
+import { MessageService } from 'primeng/api';
+import { from } from 'rxjs';
 
 @Component({
   selector: 'app-prompt-card',
@@ -17,6 +19,7 @@ import { PromptService } from '../../../services/prompt-service';
 export class PromptCard {
   authService = inject(AuthService);
   promptService = inject(PromptService);
+  messageService = inject(MessageService);
   router = inject(Router);
   
   prompt = input.required<Prompt>();
@@ -30,7 +33,13 @@ export class PromptCard {
   });
 
   copyToClipboard(): void {
-    void navigator.clipboard.writeText(this.prompt().content);
+    from(navigator.clipboard.writeText(this.prompt().content)).subscribe(() => {
+      this.messageService.add({
+        severity: 'success',
+        summary: 'Prompt copied to clipboard',
+        detail: 'You can now paste it anywhere you like!',
+      });
+    });
   }
 
   upvote(): void {
