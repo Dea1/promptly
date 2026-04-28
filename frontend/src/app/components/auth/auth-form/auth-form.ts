@@ -6,6 +6,7 @@ import { InputText } from 'primeng/inputtext';
 import { Password } from 'primeng/password';
 import { AuthService } from '../../../services/auth-service';
 import { Router } from '@angular/router';
+import { MessageService } from 'primeng/api';
 
 @Component({
   selector: 'app-auth-form',
@@ -14,9 +15,12 @@ import { Router } from '@angular/router';
   styleUrl: './auth-form.scss',
 })
 export class AuthForm {
-  mode = signal<'login' | 'register'>('login');
+  
   authSercvice = inject(AuthService);
+  messageService = inject(MessageService);
   router = inject(Router);
+
+  mode = signal<'login' | 'register'>('login');
   
   authForm = new FormGroup({
     username: new FormControl('', {
@@ -48,8 +52,18 @@ export class AuthForm {
   }
 
   login(username: string, password: string): void {
-    this.authSercvice.login(username, password).subscribe(() => {
-      void this.router.navigate(['/']);
+    this.authSercvice.login(username, password).subscribe({
+      next: () => { 
+        void this.router.navigate(['/']);
+      },
+      error: (err) => {
+        console.error('Login failed', err);
+        this.messageService.add({
+          severity: 'error',
+          summary: 'Login failed',
+          detail: 'Please check your credentials and try again.'
+        });
+      }
     });
   }
 
