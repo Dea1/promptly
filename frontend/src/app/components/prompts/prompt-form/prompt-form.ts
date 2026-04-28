@@ -11,6 +11,7 @@ import { Button } from "primeng/button";
 import { Router } from '@angular/router';
 import { CategoryService } from '../../../services/category-service';
 import { PromptService } from '../../../services/prompt-service';
+import { MessageService } from 'primeng/api';
 
 @Component({
   selector: 'app-prompt-form',
@@ -28,6 +29,7 @@ import { PromptService } from '../../../services/prompt-service';
 export class PromptForm {
   categoryService = inject(CategoryService);
   promptService = inject(PromptService);
+  messageService = inject(MessageService);
   router = inject(Router);
 
   categories = toSignal(this.categoryService.getCategories());
@@ -65,10 +67,20 @@ export class PromptForm {
 
     if (promptId) { 
       this.promptService.updatePrompt(promptId, prompt).subscribe(() => { 
+        this.messageService.add({ 
+          severity: 'success', 
+          summary: 'Prompt updated successfully',
+          detail: 'Your prompt has been updated.',
+         });
         void this.router.navigate(['/']);
       })
     } else {
       this.promptService.createPrompt(prompt).subscribe(() => {
+        this.messageService.add({ 
+          severity: 'success', 
+          summary: 'Prompt created successfully',
+          detail: 'Your prompt has been created.',
+         });
         void this.router.navigate(['/']);
       });
     }
@@ -76,6 +88,11 @@ export class PromptForm {
 
   deletePrompt(): void {
     this.promptService.deletePrompt(this.promptId()!).subscribe(() => {
+      this.messageService.add({ 
+        severity: 'success', 
+        summary: 'Prompt deleted successfully',
+        detail: 'The prompt has been deleted.',
+       });
       void this.router.navigate(['/']);
     });
   }
