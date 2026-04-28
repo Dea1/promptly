@@ -1,4 +1,4 @@
-import { Component, effect, inject, input } from '@angular/core';
+import { Component, effect, inject, input, signal } from '@angular/core';
 import { Card } from 'primeng/card';
 import { InputText } from 'primeng/inputtext';
 import { Select } from 'primeng/select';
@@ -12,6 +12,7 @@ import { Router } from '@angular/router';
 import { CategoryService } from '../../../services/category-service';
 import { PromptService } from '../../../services/prompt-service';
 import { MessageService } from 'primeng/api';
+import { ProgressSpinner } from "primeng/progressspinner";
 
 @Component({
   selector: 'app-prompt-form',
@@ -21,7 +22,8 @@ import { MessageService } from 'primeng/api';
     Textarea,
     Select,
     ReactiveFormsModule,
-    Button
+    Button,
+    ProgressSpinner
 ],
   templateUrl: './prompt-form.html',
   styleUrl: './prompt-form.scss',
@@ -34,6 +36,9 @@ export class PromptForm {
 
   categories = toSignal(this.categoryService.getCategories());
   promptId = input<number>();
+  submitting = signal(false);
+  deleting = signal(false);
+  loading = signal(false);
 
   form = new FormGroup({
     title: new FormControl('', { validators: [Validators.required, Validators.maxLength(50)], nonNullable: true}),
@@ -45,12 +50,14 @@ export class PromptForm {
     effect(()=> {
         const promptId = this.promptId();
         if (promptId) {
+          this.loading.set(true);
           this.promptService.getPrompt(promptId).subscribe(prompt => {
             this.form.patchValue({
               title: prompt.title,
               content: prompt.content,
               categoryId: prompt.category.id
             });
+            this.loading.set(false);
           });
         }
     })
@@ -64,36 +71,40 @@ export class PromptForm {
 
     const prompt = this.form.getRawValue();
     const promptId = this.promptId();
-
+    this.submitting.set(true);
     if (promptId) { 
       this.promptService.updatePrompt(promptId, prompt).subscribe(() => { 
+        void this.router.navigate(['/']);
+        this.submitting.set(false);
         this.messageService.add({ 
           severity: 'success', 
           summary: 'Prompt updated successfully',
           detail: 'Your prompt has been updated.',
-         });
-        void this.router.navigate(['/']);
+        });
       })
     } else {
       this.promptService.createPrompt(prompt).subscribe(() => {
+        void this.router.navigate(['/']);
+        this.submitting.set(false);
         this.messageService.add({ 
           severity: 'success', 
           summary: 'Prompt created successfully',
           detail: 'Your prompt has been created.',
          });
-        void this.router.navigate(['/']);
       });
     }
   }
 
   deletePrompt(): void {
+    this.deleting.set(true);
     this.promptService.deletePrompt(this.promptId()!).subscribe(() => {
+      void this.router.navigate(['/']);
+      this.deleting.set(false);
       this.messageService.add({ 
         severity: 'success', 
         summary: 'Prompt deleted successfully',
         detail: 'The prompt has been deleted.',
-       });
-      void this.router.navigate(['/']);
+      });
     });
   }
 }

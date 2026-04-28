@@ -8,6 +8,7 @@
             @if (authService.currentUser(); as currentUser) {
                 <span class="text-sm text-color-secondary">Hello, {{ currentUser.username }}</span>
                 <p-button
+                    [loading]="loggingOut()"
                     (onClick)="logout()" 
                     label="Logout"
                     severity="secondary"

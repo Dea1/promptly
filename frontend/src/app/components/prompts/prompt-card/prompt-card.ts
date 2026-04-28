@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, linkedSignal } from '@angular/core';
+import { Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
 import { Button } from 'primeng/button';
 import { Textarea } from 'primeng/textarea';
 import { Tag } from 'primeng/tag';
@@ -23,6 +23,7 @@ export class PromptCard {
   router = inject(Router);
   
   prompt = input.required<Prompt>();
+  voting = signal(false);
 
   score = linkedSignal(() => this.prompt().score);
   userVote = linkedSignal(() => this.authService.currentUser()?.id ? this.prompt().userVote : null);
@@ -47,9 +48,11 @@ export class PromptCard {
       void this.router.navigate(['/auth']);
       return;
     }
+    this.voting.set(true);
     this.promptService.upvotePrompt(this.prompt().id).subscribe((updatedPrompt) => {
       this.score.set(updatedPrompt.score);
       this.userVote.set(updatedPrompt.userVote);
+      this.voting.set(false);
     });
   }
 
@@ -58,9 +61,11 @@ export class PromptCard {
       void this.router.navigate(['/auth']);
       return;
     }
+    this.voting.set(true);
     this.promptService.downvotePrompt(this.prompt().id).subscribe((updatedPrompt) => {
       this.score.set(updatedPrompt.score);
       this.userVote.set(updatedPrompt.userVote);
+      this.voting.set(false);
     });
   }
 }

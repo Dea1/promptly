@@ -13,8 +13,10 @@ import { AuthService } from '../../services/auth-service';
 export class Navbar {
   authService = inject(AuthService);
   router = inject(Router);
+
   readonly DARK_MODE_KEY = 'dark-mode';
   isDark = signal(localStorage.getItem(this.DARK_MODE_KEY) === 'true');
+  loggingOut = signal(false);
 
   constructor() {
     effect(() => {
@@ -28,8 +30,10 @@ export class Navbar {
   }
 
   logout() {
+    this.loggingOut.set(true);
     this.authService.logout().subscribe(() =>{
       void this.router.navigate(['/']);
+      this.loggingOut.set(false);
     });
   }
 }

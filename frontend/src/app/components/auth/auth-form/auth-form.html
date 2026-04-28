@@ -17,6 +17,7 @@
                 (onClick)="toggleMode()"
                 [label]="mode() === 'login' ? 'Create an account' : 'Log in to your account'" />
             <p-button 
+                [loading]="submitting()"
                 type="submit"
                 [label]="mode() === 'login' ? 'Connection' : 'Create an account'" />
         </div>

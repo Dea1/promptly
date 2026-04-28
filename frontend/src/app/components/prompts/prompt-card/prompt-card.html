@@ -29,6 +29,7 @@
                 label="Like" 
                 size="small"
                 (onClick)="upvote()"
+                [loading]="voting()"
       />
       <span>{{ score()}}</span>
       <p-button [severity]="userVote() ==='downvote' ? 'primary' : 'secondary'" 
@@ -36,6 +37,7 @@
                 label="Unlike" 
                 size="small" 
                 (onClick)="downvote()"
+                [loading]="voting()"
       />
     </div>
   </div>

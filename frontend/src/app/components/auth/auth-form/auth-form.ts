@@ -21,6 +21,7 @@ export class AuthForm {
   router = inject(Router);
 
   mode = signal<'login' | 'register'>('login');
+  submitting = signal(false);
   
   authForm = new FormGroup({
     username: new FormControl('', {
@@ -54,10 +55,11 @@ export class AuthForm {
   login(username: string, password: string): void {
     this.authSercvice.login(username, password).subscribe({
       next: () => { 
+        this.submitting.set(false);
         void this.router.navigate(['/']);
       },
       error: (err) => {
-        console.error('Login failed', err);
+        this.submitting.set(false);
         this.messageService.add({
           severity: 'error',
           summary: 'Login failed',
@@ -70,6 +72,7 @@ export class AuthForm {
   register(username: string, password: string): void {
     this.authSercvice.register(username, password).subscribe(() => {
       void this.router.navigate(['/']);
+      this.submitting.set(false);
     });
   }
 }
