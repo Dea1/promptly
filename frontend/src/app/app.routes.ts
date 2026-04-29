@@ -4,7 +4,6 @@ import { PromptForm } from './components/prompts/prompt-form/prompt-form';
 import { AuthForm } from './components/auth/auth-form/auth-form';
 import { authGuard } from './guards/auth-guard';
 
-
 export const routes: Routes = [
     { path: '', redirectTo: 'prompts', pathMatch: 'full' },
     { path: 'auth', component: AuthForm },

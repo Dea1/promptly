@@ -26,28 +26,28 @@ const promptlyPreset = definePreset(Aura, {
       950: '{orange.950}',
     },
   },
-components: {
-  progressspinner: {
-    colorScheme: {
-      light: {
-        root: {
-          colorOne: '{primary.500}',
-          colorTwo: '{primary.500}',
-          colorThree: '{primary.500}',
-          colorFour: '{primary.50}',
+  components: {
+    progressspinner: {
+      colorScheme: {
+        light: {
+          root: {
+            colorOne: '{primary.500}',
+            colorTwo: '{primary.500}',
+            colorThree: '{primary.500}',
+            colorFour: '{primary.50}',
+          },
         },
-      },
-      dark: {
-        root: {
-          colorOne: '{primary.200}',
-          colorTwo: '{primary.200}',
-          colorThree: '{primary.200}',
-          colorFour: '{primary.900}',
+        dark: {
+          root: {
+            colorOne: '{primary.200}',
+            colorTwo: '{primary.200}',
+            colorThree: '{primary.200}',
+            colorFour: '{primary.900}',
+          },
         },
       },
     },
-  },
-}
+  }
 });
 
 export const appConfig: ApplicationConfig = {
