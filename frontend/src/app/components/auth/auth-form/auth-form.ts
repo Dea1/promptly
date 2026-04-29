@@ -7,6 +7,7 @@ import { Password } from 'primeng/password';
 import { AuthService } from '../../../services/auth-service';
 import { Router } from '@angular/router';
 import { MessageService } from 'primeng/api';
+import { LabelsService } from '../../../services/labels-service';
 
 @Component({
   selector: 'app-auth-form',
@@ -19,7 +20,7 @@ export class AuthForm {
   private readonly authSercvice = inject(AuthService);
   private readonly messageService = inject(MessageService);
   private readonly router = inject(Router);
-
+  protected readonly labelsService = inject(LabelsService);
   protected readonly mode = signal<'login' | 'register'>('login');
   protected readonly submitting = signal(false);
   
