@@ -10,5 +10,5 @@ import { Toast } from "primeng/toast"
   styleUrl: './app.scss'
 })
 export class App {
-  protected readonly title = signal('frontend');
+  protected readonly title = signal('Promptly');
 }
