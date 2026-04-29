@@ -16,14 +16,14 @@ import { MessageService } from 'primeng/api';
 })
 export class AuthForm {
   
-  authSercvice = inject(AuthService);
-  messageService = inject(MessageService);
-  router = inject(Router);
+  private readonly authSercvice = inject(AuthService);
+  private readonly messageService = inject(MessageService);
+  private readonly router = inject(Router);
 
-  mode = signal<'login' | 'register'>('login');
-  submitting = signal(false);
+  protected readonly mode = signal<'login' | 'register'>('login');
+  protected readonly submitting = signal(false);
   
-  authForm = new FormGroup({
+  protected authForm = new FormGroup({
     username: new FormControl('', {
       nonNullable: true,
       validators: [Validators.required]
@@ -58,7 +58,7 @@ export class AuthForm {
         this.submitting.set(false);
         void this.router.navigate(['/']);
       },
-      error: (err) => {
+      error: () => {
         this.submitting.set(false);
         this.messageService.add({
           severity: 'error',
