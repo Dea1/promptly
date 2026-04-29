@@ -11,12 +11,12 @@ import { AuthService } from '../../services/auth-service';
   styleUrl: './navbar.scss',
 })
 export class Navbar {
-  authService = inject(AuthService);
-  router = inject(Router);
-
-  readonly DARK_MODE_KEY = 'dark-mode';
-  isDark = signal(localStorage.getItem(this.DARK_MODE_KEY) === 'true');
-  loggingOut = signal(false);
+  private readonly router = inject(Router);
+  protected readonly authService = inject(AuthService);
+  
+  protected readonly DARK_MODE_KEY = 'dark-mode';
+  protected readonly isDark = signal(localStorage.getItem(this.DARK_MODE_KEY) === 'true');
+  protected readonly loggingOut = signal(false);
 
   constructor() {
     effect(() => {
@@ -25,11 +25,11 @@ export class Navbar {
     });
   }
   
-  toggleDarkMode() {
+  protected toggleDarkMode(): void {
     this.isDark.update(value => !value);
   }
 
-  logout() {
+  protected logout(): void {
     this.loggingOut.set(true);
     this.authService.logout().subscribe(() =>{
       void this.router.navigate(['/']);
