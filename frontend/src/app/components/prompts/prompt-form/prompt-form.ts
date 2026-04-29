@@ -29,18 +29,18 @@ import { ProgressSpinner } from "primeng/progressspinner";
   styleUrl: './prompt-form.scss',
 })
 export class PromptForm {
-  categoryService = inject(CategoryService);
-  promptService = inject(PromptService);
-  messageService = inject(MessageService);
-  router = inject(Router);
+  private readonly categoryService = inject(CategoryService);
+  private readonly promptService = inject(PromptService);
+  private readonly messageService = inject(MessageService);
+  private readonly router = inject(Router);
 
-  categories = toSignal(this.categoryService.getCategories());
-  promptId = input<number>();
-  submitting = signal(false);
-  deleting = signal(false);
-  loading = signal(false);
+  protected readonly categories = toSignal(this.categoryService.getCategories());
+  protected readonly promptId = input<number>();
+  protected readonly submitting = signal(false);
+  protected readonly deleting = signal(false);
+  protected readonly loading = signal(false);
 
-  form = new FormGroup({
+  protected readonly form = new FormGroup({
     title: new FormControl('', { validators: [Validators.required, Validators.maxLength(50)], nonNullable: true}),
     content: new FormControl('', { validators: [Validators.required], nonNullable: true }),
     categoryId: new FormControl(-1, { validators: [Validators.required, Validators.min(0)], nonNullable: true })
@@ -63,7 +63,7 @@ export class PromptForm {
     })
   }
 
-  submit(): void {
+  protected submit(): void {
     this.form.markAllAsTouched();
     if (this.form.invalid) {
       return;
@@ -71,7 +71,9 @@ export class PromptForm {
 
     const prompt = this.form.getRawValue();
     const promptId = this.promptId();
+
     this.submitting.set(true);
+    
     if (promptId) { 
       this.promptService.updatePrompt(promptId, prompt).subscribe(() => { 
         void this.router.navigate(['/']);
@@ -95,8 +97,9 @@ export class PromptForm {
     }
   }
 
-  deletePrompt(): void {
+  protected deletePrompt(): void {
     this.deleting.set(true);
+    
     this.promptService.deletePrompt(this.promptId()!).subscribe(() => {
       void this.router.navigate(['/']);
       this.deleting.set(false);
