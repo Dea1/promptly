@@ -17,23 +17,23 @@ import { from } from 'rxjs';
   styleUrl: './prompt-card.scss',
 })
 export class PromptCard {
-  authService = inject(AuthService);
-  promptService = inject(PromptService);
-  messageService = inject(MessageService);
-  router = inject(Router);
+  private readonly authService = inject(AuthService);
+  private readonly promptService = inject(PromptService);
+  private readonly messageService = inject(MessageService);
+  private readonly router = inject(Router);
   
-  prompt = input.required<Prompt>();
-  voting = signal(false);
+  protected readonly prompt = input.required<Prompt>();
+  protected readonly voting = signal(false);
 
-  score = linkedSignal(() => this.prompt().score);
-  userVote = linkedSignal(() => this.authService.currentUser()?.id ? this.prompt().userVote : null);
+  protected readonly score = linkedSignal(() => this.prompt().score);
+  protected readonly userVote = linkedSignal(() => this.authService.currentUser()?.id ? this.prompt().userVote : null);
 
-  canEdit = computed(() => {
+  protected readonly canEdit = computed(() => {
     const currentUser = this.authService.currentUser();
     return currentUser && this.prompt().author.id === currentUser.id;
   });
 
-  copyToClipboard(): void {
+  protected copyToClipboard(): void {
     from(navigator.clipboard.writeText(this.prompt().content)).subscribe(() => {
       this.messageService.add({
         severity: 'success',
@@ -43,7 +43,7 @@ export class PromptCard {
     });
   }
 
-  upvote(): void {
+  protected upvote(): void {
     if  (!this.authService.currentUser()) {
       void this.router.navigate(['/auth']);
       return;
@@ -56,7 +56,7 @@ export class PromptCard {
     });
   }
 
-  downvote(): void {
+  protected downvote(): void {
     if  (!this.authService.currentUser()) {
       void this.router.navigate(['/auth']);
       return;
