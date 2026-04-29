@@ -8,10 +8,10 @@ import { Category } from '../models/category.model';
   providedIn: 'root',
 })
 export class CategoryService {
-  httpClient = inject(HttpClient);
-  apiUrl = environment.apiUrl + 'categories';
+  private readonly httpClient = inject(HttpClient);
+  private apiUrl = environment.apiUrl + 'categories';
   
-  getCategories() {
+  public getCategories() {
     return this.httpClient.get<Category[]>(this.apiUrl);
   }
 }

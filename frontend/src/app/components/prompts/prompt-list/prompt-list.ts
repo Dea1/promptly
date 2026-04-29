@@ -12,9 +12,9 @@ import { ProgressSpinner } from 'primeng/progressspinner';
   styleUrl: './prompt-list.scss',
 })
 export class PromptList {
-  promptsService = inject(PromptService);
+  private readonly promptsService = inject(PromptService);
 
-  loading = signal(true);
+  protected readonly loading = signal(true);
 
-  prompts = toSignal(this.promptsService.getPrompts().pipe(tap(() => this.loading.set(false))), { initialValue: [] }); 
+  protected readonly prompts = toSignal(this.promptsService.getPrompts().pipe(tap(() => this.loading.set(false))), { initialValue: [] }); 
 }   

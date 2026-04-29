@@ -8,12 +8,12 @@ import { catchError, Observable, of, tap } from 'rxjs';
   providedIn: 'root',
 })
 export class AuthService {
-  httpClient = inject(HttpClient);
-  apiUrl = environment.apiUrl + 'auth';
+  private readonly httpClient = inject(HttpClient);
+  private readonly apiUrl = environment.apiUrl + 'auth';
 
-  currentUser = signal<CurrentUser | undefined>(undefined);
+  public readonly currentUser = signal<CurrentUser | undefined>(undefined);
 
-  loadCurrentUser(): Observable<CurrentUser | undefined> {
+  public loadCurrentUser(): Observable<CurrentUser | undefined> {
     return this.httpClient
       .get<CurrentUser>(`${this.apiUrl}/me`, { withCredentials: true })
       .pipe(
@@ -25,19 +25,19 @@ export class AuthService {
       );
   }
 
-  login(username: string, password: string): Observable<CurrentUser> {
+  public login(username: string, password: string): Observable<CurrentUser> {
     return this.httpClient
       .post<CurrentUser>(`${this.apiUrl}/login`, { username, password }, { withCredentials: true })
       .pipe(tap((user) => this.currentUser.set(user)));
   }
 
-  register(username: string, password: string): Observable<CurrentUser> {
+  public register(username: string, password: string): Observable<CurrentUser> {
     return this.httpClient
       .post<CurrentUser>(`${this.apiUrl}/register`, { username, password }, { withCredentials: true })
       .pipe(tap((user) => this.currentUser.set(user)));
   }
 
-  logout(): Observable<void | Object> {
+  public logout(): Observable<void | Object> {
     return this.httpClient
       .post(`${this.apiUrl}/logout`, {}, { withCredentials: true })
       .pipe(tap(() => this.currentUser.set(undefined)));

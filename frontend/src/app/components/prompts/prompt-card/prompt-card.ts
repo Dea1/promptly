@@ -22,7 +22,7 @@ export class PromptCard {
   private readonly messageService = inject(MessageService);
   private readonly router = inject(Router);
   
-  protected readonly prompt = input.required<Prompt>();
+  public readonly prompt = input.required<Prompt>();
   protected readonly voting = signal(false);
 
   protected readonly score = linkedSignal(() => this.prompt().score);
