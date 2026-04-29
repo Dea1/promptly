@@ -13,6 +13,7 @@ import { CategoryService } from '../../../services/category-service';
 import { PromptService } from '../../../services/prompt-service';
 import { MessageService } from 'primeng/api';
 import { ProgressSpinner } from "primeng/progressspinner";
+import { LabelsService } from '../../../services/labels-service';
 
 @Component({
   selector: 'app-prompt-form',
@@ -33,6 +34,7 @@ export class PromptForm {
   private readonly promptService = inject(PromptService);
   private readonly messageService = inject(MessageService);
   private readonly router = inject(Router);
+  protected readonly labelsService = inject(LabelsService);
 
   protected readonly categories = toSignal(this.categoryService.getCategories());
   protected readonly promptId = input<number>();

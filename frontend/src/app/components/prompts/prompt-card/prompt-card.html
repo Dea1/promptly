@@ -11,22 +11,31 @@
         <p-button 
           [routerLink]="['/prompts', prompt().id, 'edit']" 
           icon="pi pi-pencil" 
-          label="Edit" 
+          [label]="labelsService.edit()"
           size="small" 
           [text]="true"
         />
       }
-      <p-button icon="pi pi-copy" label="Copier" size="small" [text]="true" (onClick)="copyToClipboard()"></p-button>
+      <p-button icon="pi pi-copy" 
+                [label]="labelsService.copy()" 
+                size="small" 
+                [text]="true" 
+                (onClick)="copyToClipboard()"
+      />
     </div>
   </div>
 
-  <textarea pTextarea readonly class="w-full mb-2" rows="8">{{ prompt().content }}</textarea>
+  <textarea pTextarea readonly class="w-full mb-2" rows="8">
+    {{ prompt().content }}
+  </textarea>
+
   <div class="flex justify-content-between align-items-center">
     <p-tag severity="secondary" [value]="prompt().category.name"/>
+
     <div class="flex gap-2 align-items-center">
       <p-button [severity]="userVote() === 'upvote' ? 'primary' : 'secondary'" 
                 icon="pi pi-thumbs-up" 
-                label="Like" 
+                [label]="labelsService.like()"
                 size="small"
                 (onClick)="upvote()"
                 [loading]="voting()"
@@ -34,7 +43,7 @@
       <span>{{ score()}}</span>
       <p-button [severity]="userVote() ==='downvote' ? 'primary' : 'secondary'" 
                 icon="pi pi-thumbs-down" 
-                label="Unlike" 
+                [label]="labelsService.unlike()"
                 size="small" 
                 (onClick)="downvote()"
                 [loading]="voting()"

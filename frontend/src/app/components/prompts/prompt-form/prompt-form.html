@@ -6,22 +6,22 @@
     <p-card>
         <form [formGroup]="form" (ngSubmit)="submit()">
             <div class="field">
-                <label for="title">Title</label>
+                <label for="title">{{ labelsService.titleLabel() }}</label>
                 <input formControlName="title" type="text" id="title" name="title" pInputText class="w-full">
                 <small class="invalid-feedback">
-                    Title is required and must be less than 50 characters.
+                    {{ labelsService.titleRequired() }}
                 </small>
             </div>
             <div class="field">
-                <label for="content">Content</label>
+                <label for="content">{{ labelsService.contentLabel() }}</label>
                 <textarea formControlName="content" type="text" id="content" name="content" pTextarea class="w-full">
                 </textarea>
                 <small class="invalid-feedback">
-                    Content is required.
+                    {{ labelsService.contentRequired() }}
                 </small>
             </div>
             <div class="field">
-                <label for="category">Category</label>
+                <label for="category">{{ labelsService.categoryLabel() }}</label>
                 <p-select 
                     formControlName="categoryId"
                     inputId="category" 
@@ -31,7 +31,7 @@
                     [options]="categories()">
                 </p-select>
                 <small class="invalid-feedback">
-                    Category is required.
+                    {{ labelsService.categoryRequired() }}
                 </small>
             </div>
             <div class="flex justify-content-end gap-2">
@@ -39,14 +39,20 @@
                     <p-button 
                         class="mr-auto"
                         [outlined]="true"
-                        label="Delete" 
+                        [label]="labelsService.delete()" 
                         severity="danger" 
                         (onClick)="deletePrompt()"
                         [loading]="deleting()"
                     />
                 }
-                <p-button routerLink="/" label="Cancel" severity="secondary"/>
-                <p-button [loading]="submitting()" [label]="promptId() ? 'Update' : 'Create'" type="submit" />
+                <p-button routerLink="/" 
+                          [label]="labelsService.cancel()" 
+                          severity="secondary"
+                />
+                <p-button [loading]="submitting()" 
+                          [label]="promptId() ? labelsService.update() : labelsService.create()" 
+                          type="submit" 
+                />
             </div>
         </form>
     </p-card>

@@ -9,6 +9,7 @@ import { AuthService } from '../../../services/auth-service';
 import { PromptService } from '../../../services/prompt-service';
 import { MessageService } from 'primeng/api';
 import { from } from 'rxjs';
+import { LabelsService } from '../../../services/labels-service';
 
 @Component({
   selector: 'app-prompt-card',
@@ -21,8 +22,10 @@ export class PromptCard {
   private readonly promptService = inject(PromptService);
   private readonly messageService = inject(MessageService);
   private readonly router = inject(Router);
+  protected readonly labelsService = inject(LabelsService);
   
   public readonly prompt = input.required<Prompt>();
+  
   protected readonly voting = signal(false);
 
   protected readonly score = linkedSignal(() => this.prompt().score);

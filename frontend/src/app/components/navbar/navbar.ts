@@ -3,6 +3,7 @@ import { NgOptimizedImage } from "@angular/common";
 import { Button } from 'primeng/button';
 import { Router, RouterLink } from "@angular/router";
 import { AuthService } from '../../services/auth-service';
+import { LabelsService } from '../../services/labels-service';
 
 @Component({
   selector: 'app-navbar',
@@ -13,6 +14,7 @@ import { AuthService } from '../../services/auth-service';
 export class Navbar {
   private readonly router = inject(Router);
   protected readonly authService = inject(AuthService);
+  protected readonly labelsService = inject(LabelsService);
   
   protected readonly DARK_MODE_KEY = 'dark-mode';
   protected readonly isDark = signal(localStorage.getItem(this.DARK_MODE_KEY) === 'true');
