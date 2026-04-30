@@ -183,7 +183,7 @@ export class PromptsController {
     const db = this.storageService.getDb();
     const prompt = this.storageService.getPromptById(db, id);
     if (!prompt) throw new NotFoundException('Prompt not found');
-    
+
     const isSystemUser = user.id === 1;
     if (!isSystemUser && prompt.userId !== user.id) {
       throw new ForbiddenException('You can only delete your own prompts');
