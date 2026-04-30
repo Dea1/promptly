@@ -131,7 +131,6 @@ export class PromptsController {
     };
     db.prompts.push(prompt);
     this.storageService.saveDb(db);
-    const category = this.storageService.getCategoryById(db, prompt.categoryId);
 
     return buildPromptDto(prompt, db, this.storageService, user.id);
   }

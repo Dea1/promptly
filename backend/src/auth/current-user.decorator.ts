@@ -1,7 +1,11 @@
-import { createParamDecorator } from '@nestjs/common';
-import { UserEntity } from '../storage/storage.types';
+import { createParamDecorator, ExecutionContext } from '@nestjs/common';
 
-export const CurrentUser = createParamDecorator((data, req): UserEntity => {
-  const request = req.switchToHttp().getRequest();
-  return request.user;
-});
+export const CurrentUser = createParamDecorator(
+  (data: unknown, ctx: ExecutionContext) => {
+    const request = ctx
+      .switchToHttp()
+      .getRequest();
+
+    return request.user;
+  },
+);

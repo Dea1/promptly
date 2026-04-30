@@ -1,4 +1,4 @@
-import { CanActivate, Injectable } from '@nestjs/common';
+import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
 import { JwtAuthGuard } from './jwt-auth.guard';
 import { StorageService } from 'src/storage/storage.service';
 import { UserEntity } from 'src/storage/storage.types';
@@ -13,7 +13,7 @@ export class PromptAuthGuard implements CanActivate {
     private readonly jwtAuthGuard: JwtAuthGuard,
   ) {}
 
-  async canActivate(context: any): Promise<boolean> {
+  async canActivate(context: ExecutionContext): Promise<boolean> {
     const authEnabled = process.env.AUTH_ENABLED === 'true';
     if (authEnabled) {
       return this.jwtAuthGuard.canActivate(context) as Promise<boolean>;
