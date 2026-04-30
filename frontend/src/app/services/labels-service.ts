@@ -1,13 +1,12 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { PrimeNG } from 'primeng/config';
 
-
 @Injectable({
   providedIn: 'root',
 })
 export class LabelsService {
   private readonly primeNGConfig = inject(PrimeNG);
-  
+
   public readonly title = signal('Promptly');
 
   // Auth / form
@@ -32,12 +31,14 @@ export class LabelsService {
   // Form validation messages
   public readonly usernameRequired = signal('The username is required');
   public readonly passwordRequired = signal('The password is required');
-  public readonly passwordMin = signal('The password is required and must be at least 6 characters long');
+  public readonly passwordMin = signal(
+    'The password is required and must be at least 6 characters long',
+  );
   public readonly titleRequired = signal('Title is required and must be less than 50 characters.');
   public readonly contentRequired = signal('Content is required.');
   public readonly categoryRequired = signal('Category is required.');
 
-  // Form 
+  // Form
   public readonly titleLabel = signal('Title');
   public readonly contentLabel = signal('Content');
   public readonly categoryLabel = signal('Category');

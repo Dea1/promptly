@@ -1,59 +1,67 @@
 @if (loading()) {
-    <div class="flex justify-content-center py-6">
-        <p-progress-spinner/>
-    </div>
+  <div class="flex justify-content-center py-6">
+    <p-progress-spinner />
+  </div>
 } @else {
-    <p-card>
-        <form [formGroup]="form" (ngSubmit)="submit()">
-            <div class="field">
-                <label for="title">{{ labelsService.titleLabel() }}</label>
-                <input formControlName="title" type="text" id="title" name="title" pInputText class="w-full">
-                <small class="invalid-feedback">
-                    {{ labelsService.titleRequired() }}
-                </small>
-            </div>
-            <div class="field">
-                <label for="content">{{ labelsService.contentLabel() }}</label>
-                <textarea formControlName="content" type="text" id="content" name="content" pTextarea class="w-full">
-                </textarea>
-                <small class="invalid-feedback">
-                    {{ labelsService.contentRequired() }}
-                </small>
-            </div>
-            <div class="field">
-                <label for="category">{{ labelsService.categoryLabel() }}</label>
-                <p-select 
-                    formControlName="categoryId"
-                    inputId="category" 
-                    class="w-full" 
-                    optionValue="id" 
-                    optionLabel="name"
-                    [options]="categories()">
-                </p-select>
-                <small class="invalid-feedback">
-                    {{ labelsService.categoryRequired() }}
-                </small>
-            </div>
-            <div class="flex justify-content-end gap-2">
-                @if (promptId()) {
-                    <p-button 
-                        class="mr-auto"
-                        [outlined]="true"
-                        [label]="labelsService.delete()" 
-                        severity="danger" 
-                        (onClick)="deletePrompt()"
-                        [loading]="deleting()"
-                    />
-                }
-                <p-button routerLink="/" 
-                          [label]="labelsService.cancel()" 
-                          severity="secondary"
-                />
-                <p-button [loading]="submitting()" 
-                          [label]="promptId() ? labelsService.update() : labelsService.create()" 
-                          type="submit" 
-                />
-            </div>
-        </form>
-    </p-card>
+  <p-card>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="field">
+        <label for="title">{{ labelsService.titleLabel() }}</label>
+        <input
+          formControlName="title"
+          type="text"
+          id="title"
+          name="title"
+          pInputText
+          class="w-full" />
+        <small class="invalid-feedback">
+          {{ labelsService.titleRequired() }}
+        </small>
+      </div>
+      <div class="field">
+        <label for="content">{{ labelsService.contentLabel() }}</label>
+        <textarea
+          formControlName="content"
+          type="text"
+          id="content"
+          name="content"
+          pTextarea
+          class="w-full">
+        </textarea>
+        <small class="invalid-feedback">
+          {{ labelsService.contentRequired() }}
+        </small>
+      </div>
+      <div class="field">
+        <label for="category">{{ labelsService.categoryLabel() }}</label>
+        <p-select
+          formControlName="categoryId"
+          inputId="category"
+          class="w-full"
+          optionValue="id"
+          optionLabel="name"
+          [options]="categories()">
+        </p-select>
+        <small class="invalid-feedback">
+          {{ labelsService.categoryRequired() }}
+        </small>
+      </div>
+      <div class="flex justify-content-end gap-2">
+        @if (promptId()) {
+          <p-button
+            class="mr-auto"
+            [outlined]="true"
+            [label]="labelsService.delete()"
+            severity="danger"
+            (onClick)="deletePrompt()"
+            [loading]="deleting()" />
+        }
+        <p-button routerLink="/" [label]="labelsService.cancel()" severity="secondary" />
+        <p-button
+          [loading]="submitting()"
+          [label]="promptId() ? labelsService.update() : labelsService.create()"
+          type="submit" />
+      </div>
+    </form>
+  </p-card>
 }

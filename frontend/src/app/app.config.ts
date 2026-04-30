@@ -1,4 +1,9 @@
-import { ApplicationConfig, inject, provideAppInitializer, provideBrowserGlobalErrorListeners } from '@angular/core';
+import {
+  ApplicationConfig,
+  inject,
+  provideAppInitializer,
+  provideBrowserGlobalErrorListeners,
+} from '@angular/core';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 
 import { routes } from './app.routes';
@@ -22,7 +27,7 @@ const promptlyPreset = definePreset(Aura, {
       600: '{orange.600}',
       700: '{orange.700}',
       800: '{orange.800}',
-      900: '{orange.900}',  
+      900: '{orange.900}',
       950: '{orange.950}',
     },
   },
@@ -47,7 +52,7 @@ const promptlyPreset = definePreset(Aura, {
         },
       },
     },
-  }
+  },
 });
 
 export const appConfig: ApplicationConfig = {
@@ -61,9 +66,9 @@ export const appConfig: ApplicationConfig = {
         preset: promptlyPreset,
         options: {
           darkModeSelector: '.dark-mode',
-        }
-      }
+        },
+      },
     }),
-    MessageService
+    MessageService,
   ],
 };

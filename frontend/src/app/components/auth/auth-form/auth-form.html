@@ -1,25 +1,29 @@
 <p-card [header]="mode() === 'login' ? labelsService.login() : labelsService.register()">
-    <form [formGroup]="authForm" (ngSubmit)="submit()">
-        <div class="field">
-            <label for="username">{{ labelsService.username() }}</label>
-            <input id="username" class="w-full" formControlName="username" type="text" pInputText/>
-            <small class="invalid-feedback">{{ labelsService.usernameRequired() }}</small>
-        </div>
+  <form [formGroup]="authForm" (ngSubmit)="submit()">
+    <div class="field">
+      <label for="username">{{ labelsService.username() }}</label>
+      <input id="username" class="w-full" formControlName="username" type="text" pInputText />
+      <small class="invalid-feedback">{{ labelsService.usernameRequired() }}</small>
+    </div>
 
-        <div class="field">
-            <label for="password">{{ labelsService.password() }}</label>
-            <p-password inputId="password" class="w-full" inputStyleClass="w-full" formControlName="password"/>            
-            <small class="invalid-feedback">{{ labelsService.passwordMin() }}</small>
-        </div>
-        <div class="flex gap-2 justify-content-end">
-            <p-button 
-                severity="secondary"
-                (onClick)="toggleMode()"
-                [label]="mode() === 'login' ? labelsService.createAccount() : labelsService.logIn()" />
-            <p-button 
-                [loading]="submitting()"
-                type="submit"
-                [label]="mode() === 'login' ? labelsService.logIn() : labelsService.createAccount()" />
-        </div>
-    </form>
+    <div class="field">
+      <label for="password">{{ labelsService.password() }}</label>
+      <p-password
+        inputId="password"
+        class="w-full"
+        inputStyleClass="w-full"
+        formControlName="password" />
+      <small class="invalid-feedback">{{ labelsService.passwordMin() }}</small>
+    </div>
+    <div class="flex gap-2 justify-content-end">
+      <p-button
+        severity="secondary"
+        (onClick)="toggleMode()"
+        [label]="mode() === 'login' ? labelsService.createAccount() : labelsService.logIn()" />
+      <p-button
+        [loading]="submitting()"
+        type="submit"
+        [label]="mode() === 'login' ? labelsService.logIn() : labelsService.createAccount()" />
+    </div>
+  </form>
 </p-card>

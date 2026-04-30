@@ -9,7 +9,7 @@ import { environment } from '../../environments/environment';
 })
 export class PromptService {
   private readonly httpClient = inject(HttpClient);
-  private  apiUrl = environment.apiUrl + 'prompts';
+  private apiUrl = environment.apiUrl + 'prompts';
 
   public getPrompts(): Observable<Prompt[]> {
     return this.httpClient.get<Prompt[]>(this.apiUrl);
@@ -19,11 +19,18 @@ export class PromptService {
     return this.httpClient.get<Prompt>(`${this.apiUrl}/${promptId}`);
   }
 
-  public createPrompt(prompt: { title: string; content: string; categoryId: number }): Observable<Prompt> {
+  public createPrompt(prompt: {
+    title: string;
+    content: string;
+    categoryId: number;
+  }): Observable<Prompt> {
     return this.httpClient.post<Prompt>(this.apiUrl, prompt);
   }
 
-  public updatePrompt(promptId: number, prompt: { title: string; content: string; categoryId: number }): Observable<Prompt> {
+  public updatePrompt(
+    promptId: number,
+    prompt: { title: string; content: string; categoryId: number },
+  ): Observable<Prompt> {
     return this.httpClient.put<Prompt>(`${this.apiUrl}/${promptId}`, prompt);
   }
 

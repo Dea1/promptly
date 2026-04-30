@@ -8,7 +8,7 @@ export const authGuard: CanActivateFn = () => {
 
   if (authService.currentUser()) {
     return true;
-  } 
-  
+  }
+
   return router.createUrlTree(['/auth']);
 };

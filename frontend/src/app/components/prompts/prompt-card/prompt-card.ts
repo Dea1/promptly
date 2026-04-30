@@ -3,7 +3,7 @@ import { Button } from 'primeng/button';
 import { Textarea } from 'primeng/textarea';
 import { Tag } from 'primeng/tag';
 import { Card } from 'primeng/card';
-import { Router, RouterLink } from "@angular/router";
+import { Router, RouterLink } from '@angular/router';
 import { Prompt } from '../../../models/prompt.model';
 import { AuthService } from '../../../services/auth-service';
 import { PromptService } from '../../../services/prompt-service';
@@ -23,13 +23,15 @@ export class PromptCard {
   private readonly messageService = inject(MessageService);
   private readonly router = inject(Router);
   protected readonly labelsService = inject(LabelsService);
-  
+
   public readonly prompt = input.required<Prompt>();
-  
+
   protected readonly voting = signal(false);
 
   protected readonly score = linkedSignal(() => this.prompt().score);
-  protected readonly userVote = linkedSignal(() => this.authService.currentUser()?.id ? this.prompt().userVote : null);
+  protected readonly userVote = linkedSignal(() =>
+    this.authService.currentUser()?.id ? this.prompt().userVote : null,
+  );
 
   protected readonly canEdit = computed(() => {
     const currentUser = this.authService.currentUser();
@@ -47,7 +49,7 @@ export class PromptCard {
   }
 
   protected upvote(): void {
-    if  (!this.authService.currentUser()) {
+    if (!this.authService.currentUser()) {
       void this.router.navigate(['/auth']);
       return;
     }
@@ -60,7 +62,7 @@ export class PromptCard {
   }
 
   protected downvote(): void {
-    if  (!this.authService.currentUser()) {
+    if (!this.authService.currentUser()) {
       void this.router.navigate(['/auth']);
       return;
     }

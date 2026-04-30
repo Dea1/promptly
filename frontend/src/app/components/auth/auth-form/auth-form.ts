@@ -16,27 +16,26 @@ import { LabelsService } from '../../../services/labels-service';
   styleUrl: './auth-form.scss',
 })
 export class AuthForm {
-  
   private readonly authSercvice = inject(AuthService);
   private readonly messageService = inject(MessageService);
   private readonly router = inject(Router);
   protected readonly labelsService = inject(LabelsService);
   protected readonly mode = signal<'login' | 'register'>('login');
   protected readonly submitting = signal(false);
-  
+
   protected authForm = new FormGroup({
     username: new FormControl('', {
       nonNullable: true,
-      validators: [Validators.required]
+      validators: [Validators.required],
     }),
     password: new FormControl('', {
       nonNullable: true,
-      validators: [Validators.required, Validators.minLength(8)]
-    })
+      validators: [Validators.required, Validators.minLength(8)],
+    }),
   });
 
   toggleMode(): void {
-    this.mode.update(value => value === 'login' ? 'register' : 'login');
+    this.mode.update((value) => (value === 'login' ? 'register' : 'login'));
   }
 
   submit(): void {
@@ -55,7 +54,7 @@ export class AuthForm {
 
   login(username: string, password: string): void {
     this.authSercvice.login(username, password).subscribe({
-      next: () => { 
+      next: () => {
         this.submitting.set(false);
         void this.router.navigate(['/']);
       },
@@ -64,9 +63,9 @@ export class AuthForm {
         this.messageService.add({
           severity: 'error',
           summary: 'Login failed',
-          detail: 'Please check your credentials and try again.'
+          detail: 'Please check your credentials and try again.',
         });
-      }
+      },
     });
   }
 

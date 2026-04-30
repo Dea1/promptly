@@ -1,5 +1,5 @@
-import { Component, inject, signal} from '@angular/core';
-import { PromptCard } from "../prompt-card/prompt-card";
+import { Component, inject, signal } from '@angular/core';
+import { PromptCard } from '../prompt-card/prompt-card';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { PromptService } from '../../../services/prompt-service';
 import { tap } from 'rxjs/internal/operators/tap';
@@ -16,5 +16,8 @@ export class PromptList {
 
   protected readonly loading = signal(true);
 
-  protected readonly prompts = toSignal(this.promptsService.getPrompts().pipe(tap(() => this.loading.set(false))), { initialValue: [] }); 
-}   
+  protected readonly prompts = toSignal(
+    this.promptsService.getPrompts().pipe(tap(() => this.loading.set(false))),
+    { initialValue: [] },
+  );
+}

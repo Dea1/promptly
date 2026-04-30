@@ -14,15 +14,13 @@ export class AuthService {
   public readonly currentUser = signal<CurrentUser | undefined>(undefined);
 
   public loadCurrentUser(): Observable<CurrentUser | undefined> {
-    return this.httpClient
-      .get<CurrentUser>(`${this.apiUrl}/me`, { withCredentials: true })
-      .pipe(
-        tap((user) => this.currentUser.set(user)),
-        catchError(() => {
-          this.currentUser.set(undefined);
-          return of(undefined);
-        }),
-      );
+    return this.httpClient.get<CurrentUser>(`${this.apiUrl}/me`, { withCredentials: true }).pipe(
+      tap((user) => this.currentUser.set(user)),
+      catchError(() => {
+        this.currentUser.set(undefined);
+        return of(undefined);
+      }),
+    );
   }
 
   public login(username: string, password: string): Observable<CurrentUser> {
@@ -33,7 +31,11 @@ export class AuthService {
 
   public register(username: string, password: string): Observable<CurrentUser> {
     return this.httpClient
-      .post<CurrentUser>(`${this.apiUrl}/register`, { username, password }, { withCredentials: true })
+      .post<CurrentUser>(
+        `${this.apiUrl}/register`,
+        { username, password },
+        { withCredentials: true },
+      )
       .pipe(tap((user) => this.currentUser.set(user)));
   }
 

@@ -1,27 +1,24 @@
-  <p-card class="mb-2">
+<p-card class="mb-2">
   <div class="flex justify-content-between align-items-center mb-2">
     <div>
       <h3 class="m-0">{{ prompt().title }}</h3>
-      <div class="text-sm text-color-secondary">
-        @ {{ prompt().author.username }}
-      </div>
+      <div class="text-sm text-color-secondary">@ {{ prompt().author.username }}</div>
     </div>
     <div class="flex gap-2">
       @if (canEdit()) {
-        <p-button 
-          [routerLink]="['/prompts', prompt().id, 'edit']" 
-          icon="pi pi-pencil" 
+        <p-button
+          [routerLink]="['/prompts', prompt().id, 'edit']"
+          icon="pi pi-pencil"
           [label]="labelsService.edit()"
-          size="small" 
-          [text]="true"
-        />
+          size="small"
+          [text]="true" />
       }
-      <p-button icon="pi pi-copy" 
-                [label]="labelsService.copy()" 
-                size="small" 
-                [text]="true" 
-                (onClick)="copyToClipboard()"
-      />
+      <p-button
+        icon="pi pi-copy"
+        [label]="labelsService.copy()"
+        size="small"
+        [text]="true"
+        (onClick)="copyToClipboard()" />
     </div>
   </div>
 
@@ -30,24 +27,24 @@
   </textarea>
 
   <div class="flex justify-content-between align-items-center">
-    <p-tag severity="secondary" [value]="prompt().category.name"/>
+    <p-tag severity="secondary" [value]="prompt().category.name" />
 
     <div class="flex gap-2 align-items-center">
-      <p-button [severity]="userVote() === 'upvote' ? 'primary' : 'secondary'" 
-                icon="pi pi-thumbs-up" 
-                [label]="labelsService.like()"
-                size="small"
-                (onClick)="upvote()"
-                [loading]="voting()"
-      />
-      <span>{{ score()}}</span>
-      <p-button [severity]="userVote() ==='downvote' ? 'primary' : 'secondary'" 
-                icon="pi pi-thumbs-down" 
-                [label]="labelsService.unlike()"
-                size="small" 
-                (onClick)="downvote()"
-                [loading]="voting()"
-      />
+      <p-button
+        [severity]="userVote() === 'upvote' ? 'primary' : 'secondary'"
+        icon="pi pi-thumbs-up"
+        [label]="labelsService.like()"
+        size="small"
+        (onClick)="upvote()"
+        [loading]="voting()" />
+      <span>{{ score() }}</span>
+      <p-button
+        [severity]="userVote() === 'downvote' ? 'primary' : 'secondary'"
+        icon="pi pi-thumbs-down"
+        [label]="labelsService.unlike()"
+        size="small"
+        (onClick)="downvote()"
+        [loading]="voting()" />
     </div>
   </div>
 </p-card>
