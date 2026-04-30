@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
 import { Button } from 'primeng/button';
 import { Textarea } from 'primeng/textarea';
 import { Tag } from 'primeng/tag';
@@ -16,6 +16,7 @@ import { LabelsService } from '../../../services/labels-service';
   imports: [Button, Textarea, Tag, Card, RouterLink],
   templateUrl: './prompt-card.html',
   styleUrl: './prompt-card.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush ,
 })
 export class PromptCard {
   private readonly authService = inject(AuthService);
@@ -24,7 +25,7 @@ export class PromptCard {
   private readonly router = inject(Router);
   protected readonly labelsService = inject(LabelsService);
 
-  public readonly prompt = input.required<Prompt>();
+  readonly prompt = input.required<Prompt>();
 
   protected readonly voting = signal(false);
 

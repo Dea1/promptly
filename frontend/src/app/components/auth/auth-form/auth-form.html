@@ -2,28 +2,28 @@
   <form [formGroup]="authForm" (ngSubmit)="submit()">
     <div class="field">
       <label for="username">{{ labelsService.username() }}</label>
-      <input id="username" class="w-full" formControlName="username" type="text" pInputText />
+      <input class="w-full" formControlName="username" id="username" pInputText type="text" />
       <small class="invalid-feedback">{{ labelsService.usernameRequired() }}</small>
     </div>
 
     <div class="field">
       <label for="password">{{ labelsService.password() }}</label>
       <p-password
-        inputId="password"
         class="w-full"
-        inputStyleClass="w-full"
-        formControlName="password" />
+        formControlName="password"
+        inputId="password"
+        inputStyleClass="w-full" />
       <small class="invalid-feedback">{{ labelsService.passwordMin() }}</small>
     </div>
     <div class="flex gap-2 justify-content-end">
       <p-button
         severity="secondary"
-        (onClick)="toggleMode()"
-        [label]="mode() === 'login' ? labelsService.createAccount() : labelsService.logIn()" />
+        [label]="mode() === 'login' ? labelsService.createAccount() : labelsService.logIn()"
+        (onClick)="toggleMode()" />
       <p-button
-        [loading]="submitting()"
         type="submit"
-        [label]="mode() === 'login' ? labelsService.logIn() : labelsService.createAccount()" />
+        [label]="mode() === 'login' ? labelsService.logIn() : labelsService.createAccount()"
+        [loading]="submitting()" />
     </div>
   </form>
 </p-card>

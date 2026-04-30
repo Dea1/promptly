@@ -7,48 +7,48 @@ import { PrimeNG } from 'primeng/config';
 export class LabelsService {
   private readonly primeNGConfig = inject(PrimeNG);
 
-  public readonly title = signal('Promptly');
+  readonly title = signal('Promptly');
 
   // Auth / form
-  public readonly login = signal('Login');
-  public readonly register = signal('Register');
-  public readonly username = signal('Username');
-  public readonly password = signal('Password');
-  public readonly logout = signal('Logout');
-  public readonly connection = signal('Connection');
-  public readonly createAccount = signal('Create an account');
-  public readonly logIn = signal('Log in');
+  readonly login = signal('Login');
+  readonly register = signal('Register');
+  readonly username = signal('Username');
+  readonly password = signal('Password');
+  readonly logout = signal('Logout');
+  readonly connection = signal('Connection');
+  readonly createAccount = signal('Create an account');
+  readonly logIn = signal('Log in');
 
   // Buttons / actions
-  public readonly add = signal('Add');
-  public readonly edit = signal('Edit');
-  public readonly copy = signal('Copy');
-  public readonly delete = signal('Delete');
-  public readonly cancel = signal('Cancel');
-  public readonly update = signal('Update');
-  public readonly create = signal('Create');
+  readonly add = signal('Add');
+  readonly edit = signal('Edit');
+  readonly copy = signal('Copy');
+  readonly delete = signal('Delete');
+  readonly cancel = signal('Cancel');
+  readonly update = signal('Update');
+  readonly create = signal('Create');
 
   // Form validation messages
-  public readonly usernameRequired = signal('The username is required');
-  public readonly passwordRequired = signal('The password is required');
-  public readonly passwordMin = signal(
+  readonly usernameRequired = signal('The username is required');
+  readonly passwordRequired = signal('The password is required');
+  readonly passwordMin = signal(
     'The password is required and must be at least 6 characters long',
   );
-  public readonly titleRequired = signal('Title is required and must be less than 50 characters.');
-  public readonly contentRequired = signal('Content is required.');
-  public readonly categoryRequired = signal('Category is required.');
+  readonly titleRequired = signal('Title is required and must be less than 50 characters.');
+  readonly contentRequired = signal('Content is required.');
+  readonly categoryRequired = signal('Category is required.');
 
   // Form
-  public readonly titleLabel = signal('Title');
-  public readonly contentLabel = signal('Content');
-  public readonly categoryLabel = signal('Category');
+  readonly titleLabel = signal('Title');
+  readonly contentLabel = signal('Content');
+  readonly categoryLabel = signal('Category');
 
   // Prompt card
-  public readonly like = signal('Like');
-  public readonly unlike = signal('Unlike');
-  public readonly hello = signal('Hello,');
+  readonly like = signal('Like');
+  readonly unlike = signal('Unlike');
+  readonly hello = signal('Hello,');
 
-  applyPrimeTranslations(translations: Record<string, any>) {
+  applyPrimeTranslations(translations: Record<string, string>): void {
     this.primeNGConfig.setTranslation(translations);
   }
 }

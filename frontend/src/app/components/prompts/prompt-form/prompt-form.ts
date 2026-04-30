@@ -1,4 +1,4 @@
-import { Component, effect, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, input, signal } from '@angular/core';
 import { Card } from 'primeng/card';
 import { InputText } from 'primeng/inputtext';
 import { Select } from 'primeng/select';
@@ -19,6 +19,7 @@ import { LabelsService } from '../../../services/labels-service';
   imports: [Card, InputText, Textarea, Select, ReactiveFormsModule, Button, ProgressSpinner],
   templateUrl: './prompt-form.html',
   styleUrl: './prompt-form.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PromptForm {
   private readonly categoryService = inject(CategoryService);

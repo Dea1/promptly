@@ -1,4 +1,4 @@
-import { Component, effect, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, signal } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { Button } from 'primeng/button';
 import { Router, RouterLink } from '@angular/router';
@@ -10,6 +10,7 @@ import { LabelsService } from '../../services/labels-service';
   imports: [NgOptimizedImage, Button, RouterLink],
   templateUrl: './navbar.html',
   styleUrl: './navbar.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Navbar {
   private readonly router = inject(Router);

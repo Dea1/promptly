@@ -8,12 +8,12 @@
       <div class="field">
         <label for="title">{{ labelsService.titleLabel() }}</label>
         <input
+          class="w-full"
           formControlName="title"
-          type="text"
           id="title"
           name="title"
           pInputText
-          class="w-full" />
+          type="text" />
         <small class="invalid-feedback">
           {{ labelsService.titleRequired() }}
         </small>
@@ -21,12 +21,12 @@
       <div class="field">
         <label for="content">{{ labelsService.contentLabel() }}</label>
         <textarea
+          class="w-full"
           formControlName="content"
-          type="text"
           id="content"
           name="content"
           pTextarea
-          class="w-full">
+          type="text">
         </textarea>
         <small class="invalid-feedback">
           {{ labelsService.contentRequired() }}
@@ -35,13 +35,12 @@
       <div class="field">
         <label for="category">{{ labelsService.categoryLabel() }}</label>
         <p-select
+          class="w-full"
           formControlName="categoryId"
           inputId="category"
-          class="w-full"
-          optionValue="id"
           optionLabel="name"
-          [options]="categories()">
-        </p-select>
+          optionValue="id"
+          [options]="categories()" />
         <small class="invalid-feedback">
           {{ labelsService.categoryRequired() }}
         </small>
@@ -50,17 +49,17 @@
         @if (promptId()) {
           <p-button
             class="mr-auto"
-            [outlined]="true"
-            [label]="labelsService.delete()"
             severity="danger"
-            (onClick)="deletePrompt()"
-            [loading]="deleting()" />
+            [label]="labelsService.delete()"
+            [loading]="deleting()"
+            [outlined]="true"
+            (onClick)="deletePrompt()" />
         }
-        <p-button routerLink="/" [label]="labelsService.cancel()" severity="secondary" />
+        <p-button routerLink="/" severity="secondary" [label]="labelsService.cancel()"  />
         <p-button
-          [loading]="submitting()"
+          type="submit"
           [label]="promptId() ? labelsService.update() : labelsService.create()"
-          type="submit" />
+          [loading]="submitting()" />
       </div>
     </form>
   </p-card>

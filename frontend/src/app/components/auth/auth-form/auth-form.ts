@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Button } from 'primeng/button';
 import { Card } from 'primeng/card';
@@ -14,6 +14,7 @@ import { LabelsService } from '../../../services/labels-service';
   imports: [Card, ReactiveFormsModule, Button, Password, InputText],
   templateUrl: './auth-form.html',
   styleUrl: './auth-form.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush ,
 })
 export class AuthForm {
   private readonly authSercvice = inject(AuthService);

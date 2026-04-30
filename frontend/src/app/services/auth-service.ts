@@ -11,9 +11,9 @@ export class AuthService {
   private readonly httpClient = inject(HttpClient);
   private readonly apiUrl = environment.apiUrl + 'auth';
 
-  public readonly currentUser = signal<CurrentUser | undefined>(undefined);
+  readonly currentUser = signal<CurrentUser | undefined>(undefined);
 
-  public loadCurrentUser(): Observable<CurrentUser | undefined> {
+  loadCurrentUser(): Observable<CurrentUser | undefined> {
     return this.httpClient.get<CurrentUser>(`${this.apiUrl}/me`, { withCredentials: true }).pipe(
       tap((user) => this.currentUser.set(user)),
       catchError(() => {
@@ -23,13 +23,13 @@ export class AuthService {
     );
   }
 
-  public login(username: string, password: string): Observable<CurrentUser> {
+  login(username: string, password: string): Observable<CurrentUser> {
     return this.httpClient
       .post<CurrentUser>(`${this.apiUrl}/login`, { username, password }, { withCredentials: true })
       .pipe(tap((user) => this.currentUser.set(user)));
   }
 
-  public register(username: string, password: string): Observable<CurrentUser> {
+  register(username: string, password: string): Observable<CurrentUser> {
     return this.httpClient
       .post<CurrentUser>(
         `${this.apiUrl}/register`,
@@ -39,7 +39,7 @@ export class AuthService {
       .pipe(tap((user) => this.currentUser.set(user)));
   }
 
-  public logout(): Observable<void | Object> {
+  logout(): Observable<void | object> {
     return this.httpClient
       .post(`${this.apiUrl}/logout`, {}, { withCredentials: true })
       .pipe(tap(() => this.currentUser.set(undefined)));

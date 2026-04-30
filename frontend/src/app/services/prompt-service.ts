@@ -11,15 +11,15 @@ export class PromptService {
   private readonly httpClient = inject(HttpClient);
   private apiUrl = environment.apiUrl + 'prompts';
 
-  public getPrompts(): Observable<Prompt[]> {
+  getPrompts(): Observable<Prompt[]> {
     return this.httpClient.get<Prompt[]>(this.apiUrl);
   }
 
-  public getPrompt(promptId: number): Observable<Prompt> {
+  getPrompt(promptId: number): Observable<Prompt> {
     return this.httpClient.get<Prompt>(`${this.apiUrl}/${promptId}`);
   }
 
-  public createPrompt(prompt: {
+  createPrompt(prompt: {
     title: string;
     content: string;
     categoryId: number;
@@ -27,22 +27,22 @@ export class PromptService {
     return this.httpClient.post<Prompt>(this.apiUrl, prompt);
   }
 
-  public updatePrompt(
+  updatePrompt(
     promptId: number,
     prompt: { title: string; content: string; categoryId: number },
   ): Observable<Prompt> {
     return this.httpClient.put<Prompt>(`${this.apiUrl}/${promptId}`, prompt);
   }
 
-  public deletePrompt(promptId: number): Observable<void> {
+  deletePrompt(promptId: number): Observable<void> {
     return this.httpClient.delete<void>(`${this.apiUrl}/${promptId}`);
   }
 
-  public upvotePrompt(promptId: number): Observable<Prompt> {
+  upvotePrompt(promptId: number): Observable<Prompt> {
     return this.httpClient.post<Prompt>(`${this.apiUrl}/${promptId}/upvote`, {});
   }
 
-  public downvotePrompt(promptId: number): Observable<Prompt> {
+  downvotePrompt(promptId: number): Observable<Prompt> {
     return this.httpClient.post<Prompt>(`${this.apiUrl}/${promptId}/downvote`, {});
   }
 }
