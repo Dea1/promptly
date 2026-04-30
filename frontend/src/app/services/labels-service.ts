@@ -46,7 +46,7 @@ export class LabelsService {
   // Prompt card
   readonly like = signal('Like');
   readonly unlike = signal('Unlike');
-  readonly hello = signal('Hello,');
+  readonly hello = signal('Hello');
 
   applyPrimeTranslations(translations: Record<string, string>): void {
     this.primeNGConfig.setTranslation(translations);
