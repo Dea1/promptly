@@ -7,7 +7,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Button } from 'primeng/button';
 
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { CategoryService } from '../../../services/category-service';
 import { PromptService } from '../../../services/prompt-service';
 import { MessageService } from 'primeng/api';
@@ -16,7 +16,7 @@ import { LabelsService } from '../../../services/labels-service';
 
 @Component({
   selector: 'app-prompt-form',
-  imports: [Card, InputText, Textarea, Select, ReactiveFormsModule, Button, ProgressSpinner],
+  imports: [Card, InputText, Textarea, Select, ReactiveFormsModule, Button, ProgressSpinner, RouterLink],
   templateUrl: './prompt-form.html',
   styleUrl: './prompt-form.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

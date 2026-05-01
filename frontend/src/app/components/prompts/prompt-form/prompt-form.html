@@ -55,7 +55,7 @@
             [outlined]="true"
             (onClick)="deletePrompt()" />
         }
-        <p-button routerLink="/" severity="secondary" [label]="labelsService.cancel()"  />
+        <p-button routerLink="/" severity="secondary" [label]="labelsService.cancel()" />
         <p-button
           type="submit"
           [label]="promptId() ? labelsService.update() : labelsService.create()"
