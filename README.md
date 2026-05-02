@@ -12,5 +12,5 @@ Voir les README dans [frontend/](https://github.com/Dea1/promptly/blob/master/fr
 
 
 ## Ports par défaut en dev
-**frontend** → `http://localhost:4200`
-**backend**  → `http://localhost:3000`
+- **frontend** → `http://localhost:4200`
+- **backend**  → `http://localhost:3000`
