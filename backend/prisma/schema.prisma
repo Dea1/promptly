@@ -1,0 +1,52 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+  moduleFormat  = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Category {
+id      Int      @id @default(autoincrement())
+name    String
+prompts Prompt[]
+}
+
+model User {
+id           Int     @id @default(autoincrement())
+username     String  @unique
+passwordHash String
+prompts      Prompt[]
+votes        Vote[]
+}
+
+model Prompt {
+id         Int       @id @default(autoincrement())
+title      String
+content    String
+categoryId Int
+userId     Int
+score      Int
+createdAt  DateTime  @default(now())
+category   Category  @relation(fields: [categoryId], references: [id])
+user       User      @relation(fields: [userId], references: [id])
+votes      Vote[]
+}
+
+model Vote {
+id       Int    @id @default(autoincrement())
+promptId Int
+userId   Int
+type     String
+prompt   Prompt @relation(fields: [promptId], references: [id])
+user     User   @relation(fields: [userId], references: [id])
+
+@@unique([promptId, userId])
+}
