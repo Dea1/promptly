@@ -10,7 +10,7 @@ export interface PromptEntity {
   categoryId: number;
   userId: number;
   score: number;
-  createdAt: string;
+  createdAt: string | Date;
 }
 
 export interface DbSchema {

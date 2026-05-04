@@ -12,7 +12,7 @@ async function bootstrap() {
 
   const config = new DocumentBuilder()
     .setTitle('Promptly API')
-    .setDescription('API for managing prompts and categories')
+    .setDescription('API for managing prompts')
     .setVersion('1.0')
     .build();
   const document = SwaggerModule.createDocument(app, config);

@@ -15,9 +15,6 @@ import {
   UseGuards,
 } from '@nestjs/common';
 
-import type {
-  UserEntity,
-} from 'src/storage/storage.types';
 import { CreatePromptDto } from './dto/create-prompt.dto';
 import { UpdatePromptDto } from './dto/update-prompt.dto';
 import {
@@ -31,6 +28,7 @@ import type { Request as ExpressRequest } from 'express';
 import { PromptAuthGuard } from 'src/auth/prompt-auth.guard';
 import { CurrentUser } from 'src/auth/current-user.decorator';
 import { PrismaService } from 'src/prisma.service';
+import type { Category, Prompt, User } from 'generated/prisma/browser';
 
 export interface PromptWithCategoryDto {
   id: number;
@@ -44,9 +42,9 @@ export interface PromptWithCategoryDto {
 }
 
 function buildPromptDto(
-  prompt: any,
-  category: any,
-  author: any,
+  prompt: Prompt,
+  category: Category,
+  author: User,
   userVote: 'upvote' | 'downvote' | null,
 ): PromptWithCategoryDto {
   return {
@@ -54,9 +52,14 @@ function buildPromptDto(
     title: prompt.title,
     content: prompt.content,
     score: prompt.score ?? 0,
-    createdAt: prompt.createdAt instanceof Date ? prompt.createdAt.toISOString() : prompt.createdAt,
+    createdAt:
+      prompt.createdAt instanceof Date
+        ? prompt.createdAt.toISOString()
+        : prompt.createdAt,
     category: category ?? { id: prompt.categoryId, name: '' },
-    author: author ? { id: author.id, username: author.username } : { id: prompt.userId, username: 'Unknown' },
+    author: author
+      ? { id: author.id, username: author.username }
+      : { id: prompt.userId, username: 'unknown' },
     userVote,
   };
 }
@@ -64,7 +67,7 @@ function buildPromptDto(
 @Controller('prompts')
 export class PromptsController {
   constructor(
-    private readonly storageService: PrismaService,
+    private readonly prismaService: PrismaService,
     private readonly authService: AuthService,
   ) {}
 
@@ -74,26 +77,27 @@ export class PromptsController {
   async findAll(@Req() req: ExpressRequest): Promise<PromptWithCategoryDto[]> {
     const currentUser = await this.authService.getOptionalUserFromRequest(req);
     const currentUserId = currentUser?.id;
-    
-    const prompts = await this.storageService.listPrompts({ skip: 0, take: 1000 });
 
-      const results = await Promise.all(
-      prompts.map(async (p: any) => {
-        const [category, author, vote] = await Promise.all([
-          this.storageService.getCategoryById(p.categoryId),
-          this.storageService.getUserById(p.userId),
-          currentUserId ? this.storageService.getVote(p.id, currentUserId) : Promise.resolve(null),
-        ]);
+    const prompts = await this.prismaService.listPrompts({
+      skip: 0,
+      take: 1000,
+    });
+
+    const results = await Promise.all(
+      prompts.map(async (p: Prompt) => {
+        const vote = currentUserId
+          ? await this.prismaService.getVote(p.id, currentUserId)
+          : null;
         const t = vote?.type ?? null;
         const userVote: 'upvote' | 'downvote' | null =
-          t === 'upvote' || t === 'downvote' ? (t as 'upvote' | 'downvote') : null;
-        return buildPromptDto(p, category, author, userVote);
+          t === 'upvote' || t === 'downvote' ? t : null;
+
+        return this.toPromptDto(p, userVote);
       }),
     );
 
     // sort by score desc
     return results.sort((a, b) => b.score - a.score);
-    
   }
 
   @Get(':id')
@@ -104,19 +108,18 @@ export class PromptsController {
     @Param('id', ParseIntPipe) id: number,
     @Req() req: ExpressRequest,
   ): Promise<PromptWithCategoryDto> {
-    //const db = this.storageService.getDb();
-    const prompt = await this.storageService.getPromptById(id);
+    const prompt = await this.prismaService.getPromptById(id);
     if (!prompt) throw new NotFoundException('Prompt not found');
+
     const currentUser = await this.authService.getOptionalUserFromRequest(req);
-    const [category, author, vote] = await Promise.all([
-      this.storageService.getCategoryById(prompt.categoryId),
-      this.storageService.getUserById(prompt.userId),
-      currentUser ? this.storageService.getVote(prompt.id, currentUser.id) : Promise.resolve(null),
-    ]);
+    const vote = currentUser
+      ? await this.prismaService.getVote(prompt.id, currentUser.id)
+      : null;
     const t = vote?.type ?? null;
     const userVote: 'upvote' | 'downvote' | null =
-      t === 'upvote' || t === 'downvote' ? (t as 'upvote' | 'downvote') : null;
-    return buildPromptDto(prompt, category, author, userVote);
+      t === 'upvote' || t === 'downvote' ? t : null;
+
+    return this.toPromptDto(prompt, userVote);
   }
 
   @UseGuards(PromptAuthGuard)
@@ -127,24 +130,16 @@ export class PromptsController {
   @ApiResponse({ status: 401, description: 'Unauthorized' })
   async create(
     @Body() dto: CreatePromptDto,
-    @CurrentUser() user: UserEntity,
+    @CurrentUser() user: User,
   ): Promise<PromptWithCategoryDto> {
-    //const db = this.storageService.getDb();
-    //const id = this.storageService.getNextPromptId(db);
-
-    const prompt = await this.storageService.createPrompt({
+    const prompt = await this.prismaService.createPrompt({
       title: dto.title,
       content: dto.content,
       categoryId: dto.categoryId,
       userId: user.id,
     });
 
-    const [category, author] = await Promise.all([
-      this.storageService.getCategoryById(prompt.categoryId),
-      this.storageService.getUserById(prompt.userId),
-    ]);
-
-    return buildPromptDto(prompt, category, author, null);
+    return this.toPromptDto(prompt, null);
   }
 
   @UseGuards(PromptAuthGuard)
@@ -158,10 +153,9 @@ export class PromptsController {
   async update(
     @Param('id', ParseIntPipe) id: number,
     @Body() dto: UpdatePromptDto,
-    @CurrentUser() user: UserEntity,
+    @CurrentUser() user: Partial<User>,
   ): Promise<PromptWithCategoryDto> {
-    
-    const prompt = await this.storageService.getPromptById(id);
+    const prompt = await this.prismaService.getPromptById(id);
     if (!prompt) throw new NotFoundException('Prompt not found');
 
     const isSystemUser = user.id === 1;
@@ -169,18 +163,13 @@ export class PromptsController {
       throw new ForbiddenException('You can only edit your own prompts');
     }
 
-    const updated = await this.storageService.updatePrompt(id, {
+    const updated = await this.prismaService.updatePrompt(id, {
       title: dto.title,
       content: dto.content,
       categoryId: dto.categoryId,
     });
 
-    const [category, author] = await Promise.all([
-      this.storageService.getCategoryById(updated.categoryId),
-      this.storageService.getUserById(updated.userId),
-    ]);
-
-    return buildPromptDto(updated, category, author, null);
+    return this.toPromptDto(updated, null);
   }
 
   @UseGuards(PromptAuthGuard)
@@ -194,17 +183,17 @@ export class PromptsController {
   @ApiResponse({ status: 404, description: 'Prompt not found' })
   async delete(
     @Param('id', ParseIntPipe) id: number,
-    @CurrentUser() user: UserEntity,
+    @CurrentUser() user: Partial<User>,
   ): Promise<void> {
-   
-    const prompt = await this.storageService.getPromptById(id);
+    const prompt = await this.prismaService.getPromptById(id);
     if (!prompt) throw new NotFoundException('Prompt not found');
 
     const isSystemUser = user.id === 1;
     if (!isSystemUser && prompt.userId !== user.id) {
       throw new ForbiddenException('You can only delete your own prompts');
     }
-    await this.storageService.deletePrompt(id);
+
+    await this.prismaService.deletePrompt(id);
   }
 
   @UseGuards(PromptAuthGuard)
@@ -216,7 +205,7 @@ export class PromptsController {
   @ApiResponse({ status: 404, description: 'Prompt not found' })
   async upvote(
     @Param('id', ParseIntPipe) id: number,
-    @CurrentUser() user: UserEntity,
+    @CurrentUser() user: User,
   ): Promise<PromptWithCategoryDto> {
     return this.applyVote(id, user, 'upvote');
   }
@@ -230,43 +219,59 @@ export class PromptsController {
   @ApiResponse({ status: 404, description: 'Prompt not found' })
   async downvote(
     @Param('id', ParseIntPipe) id: number,
-    @CurrentUser() user: UserEntity,
+    @CurrentUser() user: User,
   ): Promise<PromptWithCategoryDto> {
     return this.applyVote(id, user, 'downvote');
   }
 
   private async applyVote(
     promptId: number,
-    user: UserEntity,
+    user: User,
     type: 'upvote' | 'downvote',
   ): Promise<PromptWithCategoryDto> {
-
-    const prompt = await this.storageService.getPromptById(promptId);
+    const prompt = await this.prismaService.getPromptById(promptId);
     if (!prompt) throw new NotFoundException('Prompt not found');
 
-    const existingVote = await this.storageService.getVote(promptId, user.id);
+    const existingVote = await this.prismaService.getVote(promptId, user.id);
     const delta = type === 'upvote' ? 1 : -1;
 
-       if (!existingVote) {
-      await this.storageService.setVote(promptId, user.id, type);
-      await this.storageService.incrementPromptScore(promptId, delta);
+    if (!existingVote) {
+      await this.prismaService.setVote(promptId, user.id, type);
+      await this.prismaService.incrementPromptScore(promptId, delta);
     } else if (existingVote.type !== type) {
-      await this.storageService.setVote(promptId, user.id, type);
-      await this.storageService.incrementPromptScore(promptId, 2 * delta);
+      await this.prismaService.setVote(promptId, user.id, type);
+      await this.prismaService.incrementPromptScore(promptId, 2 * delta);
     } else {
-      await this.storageService.removeVote(promptId, user.id);
-      await this.storageService.incrementPromptScore(promptId, -delta);
+      await this.prismaService.removeVote(promptId, user.id);
+      await this.prismaService.incrementPromptScore(promptId, -delta);
     }
 
-    const updated = (await this.storageService.getPromptById(promptId))!;
-    const [category, author, vote] = await Promise.all([
-      this.storageService.getCategoryById(updated.categoryId),
-      this.storageService.getUserById(updated.userId),
-      this.storageService.getVote(updated.id, user.id),
-    ]);
+    const updated = (await this.prismaService.getPromptById(promptId))!;
+    const vote = await this.prismaService.getVote(updated.id, user.id);
     const t = vote?.type ?? null;
-    const userVote: 'upvote' | 'downvote' | null = t === 'upvote' || t === 'downvote' ? (t as 'upvote' | 'downvote') : null;
-    
-    return buildPromptDto(updated, category, author, userVote);
+    const userVote: 'upvote' | 'downvote' | null =
+      t === 'upvote' || t === 'downvote' ? t : null;
+
+    return this.toPromptDto(updated, userVote);
+  }
+
+  private async getPromptRelations(prompt: Prompt) {
+    const [category, author] = await Promise.all([
+      this.prismaService.getCategoryById(prompt.categoryId),
+      this.prismaService.getUserById(prompt.userId),
+    ]);
+
+    if (!category) throw new NotFoundException('Category not found');
+    if (!author) throw new NotFoundException('Author not found');
+
+    return { category, author };
+  }
+
+  private async toPromptDto(
+    prompt: Prompt,
+    userVote: 'upvote' | 'downvote' | null,
+  ): Promise<PromptWithCategoryDto> {
+    const { category, author } = await this.getPromptRelations(prompt);
+    return buildPromptDto(prompt, category, author, userVote);
   }
 }

@@ -3,7 +3,6 @@ import {
   Injectable,
   UnauthorizedException,
 } from '@nestjs/common';
-import { StorageService } from '../storage/storage.service';
 
 import * as bcrypt from 'bcrypt';
 import { UserEntity } from 'src/storage/storage.types';
@@ -23,7 +22,6 @@ export class AuthService {
     username: string,
     password: string,
   ): Promise<{ token: string; user: UserEntity }> {
-   // const db = this.storageService.getDb();
     const existingUser = await this.storageService.getUserByUsername(username);
 
     if (existingUser) {
@@ -31,11 +29,10 @@ export class AuthService {
     }
 
     const hash = await bcrypt.hash(password, 10);
-    const user = await this.storageService.createUser({ username, passwordHash: hash });
-    //const id = this.storageService.getNextUserId(db);
-
-   // db.users.push({ id, username, passwordHash: hash });
-    //this.storageService.saveDb(db);
+    const user = await this.storageService.createUser({
+      username,
+      passwordHash: hash,
+    });
 
     return this.login(user);
   }
@@ -63,7 +60,6 @@ export class AuthService {
     username: string,
     password: string,
   ): Promise<UserEntity | null> {
-    //const db = this.storageService.getDb();
     const user = await this.storageService.getUserByUsername(username);
 
     if (!user) {
@@ -87,7 +83,6 @@ export class AuthService {
     if (!token) return null;
     try {
       const payload = this.jwtService.verify<JwtPayload>(token);
-      //const db = this.storageService.getDb();
       const user = await this.storageService.getUserById(payload.sub);
       return user ?? null;
     } catch {
