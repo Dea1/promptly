@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import { User } from "generated/prisma/browser";
 import { PrismaClient } from "generated/prisma/client";
-import { CategoryEntity, VoteEntity } from "./storage/storage.types";
+import { CategoryEntity } from "./storage/storage.types";
 import { PrismaPg } from "@prisma/adapter-pg";
 import dotenv from 'dotenv';
 
@@ -11,7 +11,6 @@ dotenv.config();
 export class PrismaService extends PrismaClient {
 
     constructor() {
-        console.log('DATABASE_URL raw:', process.env.DATABASE_URL); const m = process.env.DATABASE_URL?.match(/\/\/([^:]+):([^@]+)@/); console.log('user:', m?.[1], 'password:', m?.[2], 'typeof password:', typeof m?.[2]);
         const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
         super({ adapter });
     }
