@@ -16,7 +16,16 @@ import { LabelsService } from '../../../services/labels-service';
 
 @Component({
   selector: 'app-prompt-form',
-  imports: [Card, InputText, Textarea, Select, ReactiveFormsModule, Button, ProgressSpinner, RouterLink],
+  imports: [
+    Card,
+    InputText,
+    Textarea,
+    Select,
+    ReactiveFormsModule,
+    Button,
+    ProgressSpinner,
+    RouterLink,
+  ],
   templateUrl: './prompt-form.html',
   styleUrl: './prompt-form.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

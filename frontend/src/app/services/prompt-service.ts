@@ -19,11 +19,7 @@ export class PromptService {
     return this.httpClient.get<Prompt>(`${this.apiUrl}/${promptId}`);
   }
 
-  createPrompt(prompt: {
-    title: string;
-    content: string;
-    categoryId: number;
-  }): Observable<Prompt> {
+  createPrompt(prompt: { title: string; content: string; categoryId: number }): Observable<Prompt> {
     return this.httpClient.post<Prompt>(this.apiUrl, prompt);
   }
 
