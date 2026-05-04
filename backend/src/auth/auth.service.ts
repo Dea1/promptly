@@ -10,11 +10,12 @@ import { UserEntity } from 'src/storage/storage.types';
 import { JwtService } from '@nestjs/jwt';
 import { Request } from 'express';
 import { JwtPayload } from './jwt.strategy';
+import { PrismaService } from 'src/prisma.service';
 
 @Injectable()
 export class AuthService {
   constructor(
-    private readonly storageService: StorageService,
+    private readonly storageService: PrismaService,
     private readonly jwtService: JwtService,
   ) {}
 
@@ -22,20 +23,21 @@ export class AuthService {
     username: string,
     password: string,
   ): Promise<{ token: string; user: UserEntity }> {
-    const db = this.storageService.getDb();
-    const existingUser = this.storageService.getUserByUsername(db, username);
+   // const db = this.storageService.getDb();
+    const existingUser = await this.storageService.getUserByUsername(username);
 
     if (existingUser) {
       throw new ConflictException('Username already exists');
     }
 
     const hash = await bcrypt.hash(password, 10);
-    const id = this.storageService.getNextUserId(db);
+    const user = await this.storageService.createUser({ username, passwordHash: hash });
+    //const id = this.storageService.getNextUserId(db);
 
-    db.users.push({ id, username, passwordHash: hash });
-    this.storageService.saveDb(db);
+   // db.users.push({ id, username, passwordHash: hash });
+    //this.storageService.saveDb(db);
 
-    return this.login({ id, username, passwordHash: hash });
+    return this.login(user);
   }
 
   login(user: UserEntity): { token: string; user: UserEntity } {
@@ -61,8 +63,8 @@ export class AuthService {
     username: string,
     password: string,
   ): Promise<UserEntity | null> {
-    const db = this.storageService.getDb();
-    const user = this.storageService.getUserByUsername(db, username);
+    //const db = this.storageService.getDb();
+    const user = await this.storageService.getUserByUsername(username);
 
     if (!user) {
       return null;
@@ -76,7 +78,7 @@ export class AuthService {
     return user;
   }
 
-  getOptionalUserFromRequest(req: Request): UserEntity | null {
+  async getOptionalUserFromRequest(req: Request): Promise<UserEntity | null> {
     const token =
       (req as Request & { cookies?: { token?: string } }).cookies?.token ??
       (req.headers.authorization?.startsWith('Bearer ')
@@ -85,8 +87,8 @@ export class AuthService {
     if (!token) return null;
     try {
       const payload = this.jwtService.verify<JwtPayload>(token);
-      const db = this.storageService.getDb();
-      const user = this.storageService.getUserById(db, payload.sub);
+      //const db = this.storageService.getDb();
+      const user = await this.storageService.getUserById(payload.sub);
       return user ?? null;
     } catch {
       return null;

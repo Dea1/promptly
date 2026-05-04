@@ -3,6 +3,8 @@ import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
 import { StorageService } from '../storage/storage.service';
 import { UserEntity } from '../storage/storage.types';
+import { Prisma } from 'generated/prisma/browser';
+import { PrismaService } from 'src/prisma.service';
 
 export interface JwtPayload {
   sub: number;
@@ -11,7 +13,7 @@ export interface JwtPayload {
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
-  constructor(private readonly storageService: StorageService) {
+  constructor(private readonly storageService: PrismaService) {
     super({
       jwtFromRequest: ExtractJwt.fromExtractors([
         (req) => req?.cookies?.token ?? null,
@@ -23,8 +25,8 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
   }
 
   async validate(payload: JwtPayload): Promise<UserEntity> {
-    const db = this.storageService.getDb();
-    const user = this.storageService.getUserById(db, payload.sub);
+   // const db = this.storageService.getDb();
+    const user = await this.storageService.getUserById(payload.sub);
     if (!user) {
       throw new Error('User not found');
     }

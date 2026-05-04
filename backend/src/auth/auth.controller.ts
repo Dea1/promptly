@@ -11,7 +11,7 @@ import { JwtAuthGuard } from './jwt-auth.guard';
 const COOKIE_OPTIONS = {
   httpOnly: true,
   secure: process.env.NODE_ENV === 'production',
-  sameSite: 'none' as const,
+  sameSite: 'lax' as const, // !!! only for dev local, in production change to 'none'
   maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
   path: '/',
 };
@@ -60,8 +60,8 @@ export class AuthController {
   logout(@Res({ passthrough: true }) res: express.Response) {
     res.clearCookie('token', {
       httpOnly: true,
-      // secure: process.env.NODE_ENV === 'production',
-      sameSite: 'none',
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax', // !!! only for dev local, in production change to 'none'
       path: '/',
     });
     return { message: 'Logged out successfully' };
