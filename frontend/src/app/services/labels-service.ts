@@ -31,9 +31,7 @@ export class LabelsService {
   // Form validation messages
   readonly usernameRequired = signal('The username is required');
   readonly passwordRequired = signal('The password is required');
-  readonly passwordMin = signal(
-    'The password is required and must be at least 6 characters long',
-  );
+  readonly passwordMin = signal('The password is required and must be at least 6 characters long');
   readonly titleRequired = signal('Title is required and must be less than 50 characters.');
   readonly contentRequired = signal('Content is required.');
   readonly categoryRequired = signal('Category is required.');
