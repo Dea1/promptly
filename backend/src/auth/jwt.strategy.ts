@@ -1,8 +1,13 @@
 import { Injectable } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
-import { ExtractJwt, Strategy } from 'passport-jwt';
+import { ExtractJwt, Strategy, type StrategyOptions } from 'passport-jwt';
+import type { Request } from 'express';
 import { UserEntity } from '../storage/storage.types';
 import { PrismaService } from 'src/prisma.service';
+
+type JwtFromRequestFunction = (
+  req: (Request & { cookies?: { token?: string } }) | undefined,
+) => string | null;
 
 export interface JwtPayload {
   sub: number;
@@ -12,6 +17,16 @@ export interface JwtPayload {
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
   constructor(private readonly storageService: PrismaService) {
+    const jwtFromRequest: JwtFromRequestFunction = (
+      req: (Request & { cookies?: { token?: string } }) | undefined,
+    ): string | null => {
+      if (!req) return null;
+      const cookieToken = req.cookies?.token;
+      if (cookieToken) return cookieToken;
+      const authHeader = req.headers.authorization;
+      return authHeader?.startsWith('Bearer ') ? authHeader.slice(7) : null;
+    };
+
     super({
       jwtFromRequest: ExtractJwt.fromExtractors([
         (req) => req?.cookies?.token ?? null,

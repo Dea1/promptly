@@ -1,5 +1,6 @@
 import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
 import { JwtAuthGuard } from './jwt-auth.guard';
+import type { Request } from 'express';
 import { UserEntity } from 'src/storage/storage.types';
 import { PrismaService } from 'src/prisma.service';
 
@@ -19,7 +20,9 @@ export class PromptAuthGuard implements CanActivate {
       return this.jwtAuthGuard.canActivate(context) as Promise<boolean>;
     }
 
-    const request = context.switchToHttp().getRequest();
+    const request = context
+      .switchToHttp()
+      .getRequest<Request & { user?: UserEntity }>();
 
     let user = await this.storageService.getUserById(SYSTEM_USER_ID);
     if (!user) {
@@ -29,10 +32,10 @@ export class PromptAuthGuard implements CanActivate {
         passwordHash: SYSTEM_USER_PASSWORD_HASH,
       };
 
-      this.storageService.createUser(user);
+      await this.storageService.createUser(user);
     }
 
-    request.user = user as UserEntity;
+    request.user = user;
     return true;
   }
 }

@@ -135,7 +135,9 @@ export class PrismaService extends PrismaClient {
   async incrementPromptScore(promptId: number, delta: number): Promise<Prompt> {
     return this.prompt.update({
       where: { id: promptId },
-      data: { score: { increment: delta } as Prisma.IntFieldUpdateOperationsInput },
+      data: {
+        score: { increment: delta } as Prisma.IntFieldUpdateOperationsInput,
+      },
     });
   }
 
@@ -147,7 +149,10 @@ export class PrismaService extends PrismaClient {
       _count: { _all: true },
     });
     let score = 0;
-    for (const g of groups as Array<{ type: string; _count: { _all: number } }>) {
+    for (const g of groups as Array<{
+      type: string;
+      _count: { _all: number };
+    }>) {
       score += g.type === 'upvote' ? g._count._all : -g._count._all;
     }
     return score;

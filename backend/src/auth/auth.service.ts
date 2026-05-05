@@ -28,7 +28,11 @@ export class AuthService {
       throw new ConflictException('Username already exists');
     }
 
-    const hash = await bcrypt.hash(password, 10);
+    const bcryptImport = bcrypt as {
+      hash(data: string, saltOrRounds: number): Promise<string>;
+      compare(data: string, encrypted: string): Promise<boolean>;
+    };
+    const hash = await bcryptImport.hash(password, 10);
     const user = await this.storageService.createUser({
       username,
       passwordHash: hash,
@@ -66,7 +70,11 @@ export class AuthService {
       return null;
     }
 
-    const isMatch = await bcrypt.compare(password, user.passwordHash);
+    const bcryptImport = bcrypt as {
+      hash(data: string, saltOrRounds: number): Promise<string>;
+      compare(data: string, encrypted: string): Promise<boolean>;
+    };
+    const isMatch = await bcryptImport.compare(password, user.passwordHash);
     if (!isMatch) {
       return null;
     }
