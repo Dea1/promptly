@@ -1,10 +1,12 @@
 import { createParamDecorator, ExecutionContext } from '@nestjs/common';
+import type { Request } from 'express';
+import type { UserEntity } from 'src/storage/storage.types';
 
 export const CurrentUser = createParamDecorator(
-  (data: unknown, ctx: ExecutionContext) => {
+  (_data: unknown, ctx: ExecutionContext): UserEntity | undefined => {
     const request = ctx
       .switchToHttp()
-      .getRequest();
+      .getRequest<Request & { user?: UserEntity }>();
 
     return request.user;
   },

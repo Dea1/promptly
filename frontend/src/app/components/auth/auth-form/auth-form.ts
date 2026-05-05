@@ -14,7 +14,7 @@ import { LabelsService } from '../../../services/labels-service';
   imports: [Card, ReactiveFormsModule, Button, Password, InputText],
   templateUrl: './auth-form.html',
   styleUrl: './auth-form.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush ,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AuthForm {
   private readonly authSercvice = inject(AuthService);
