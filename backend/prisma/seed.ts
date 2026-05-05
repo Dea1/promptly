@@ -9,20 +9,25 @@ const adapter = new PrismaPg(pool);
 const prisma = new PrismaClient({ adapter });
 
 const categories = [
-    { id: 1, name: "Image generation" },
-    { id: 2, name: "LinkedIn post" },
-    { id: 3, name: "Copywriting" },
-    { id: 4, name: "Code" },
-    { id: 5, name: "Marketing" },
-    { id: 6, name: "Productivity" },
-    { id: 7, name: "Design" },
-    { id: 8, name: "Data & Analysis" },
-    { id: 9, name: "Customer Support" },
-    { id: 10, name: "Interview Questions" },
-    { id: 11, name: "Brainstorming" },
-    { id: 12, name: "Education & Learning" },
-    { id: 13, name: "Legal & Compliance" },
-    { id: 14, name: "Sales" }
+    "Image generation",
+    "LinkedIn post",
+    "Copywriting",
+    "Code",
+    "Marketing",
+    "Productivity",
+    "Design",
+    "Data & Analysis",
+    "Customer Support",
+    "Interview Questions",
+    "Brainstorming",
+    "Education & Learning",
+    "Legal & Compliance",
+    "Sales"
+];
+
+const users = [
+  { username: 'Anna', passwordHash: 'hash-for-anna' },
+  { username: 'System', passwordHash: 'hash-for-system' },
 ];
 
 const prompts = [
@@ -35,8 +40,8 @@ const prompts = [
                 Colors: warm tones, natural wood, green plants \n
                 Camera: wide-angle, shallow depth of field \n
                 Include short negative prompts to avoid: text, people, low-res artifacts.`,
-        categoryId: 1,
-        userId: 2,
+        categoryName: 'Image generation',
+        username: 'Anna',
         score: 0,
         createdAt: new Date("2026-04-01T10:00:00.000Z")
     },
@@ -48,8 +53,8 @@ const prompts = [
                 shares one practical tip for remote collaboration\n
                 ends with a call-to-action inviting comments\n\n
                 Tone: professional but human.`,
-        categoryId: 2,
-        userId: 2,
+        categoryName: 'LinkedIn post',
+        username: 'Anna',
         score: 0,
         createdAt: new Date("2026-04-02T09:30:00.000Z")
     },
@@ -61,8 +66,8 @@ const prompts = [
                 Benefit-focused language\n
                 Include a clear next step (CTA) to learn more\n\n
                 Tone: enthusiastic and trustworthy.`,
-        categoryId: 5,
-        userId: 2,
+        categoryName: 'Marketing',
+        username: 'System',
         score: 0,
         createdAt: new Date("2026-04-03T08:45:00.000Z")
     },
@@ -74,8 +79,8 @@ const prompts = [
                 is pure and returns data only\n
                 includes types and a simple unit test example\n
                 Keep code concise and idiomatic.`,
-        categoryId: 4,
-        userId: 2,
+        categoryName: 'Code',
+        username: 'System',
         score: 0,
         createdAt: new Date("2026-04-04T11:15:00.000Z")
     }, 
@@ -86,8 +91,8 @@ const prompts = [
                 For each experiment: hypothesis, key metric, short implementation steps\n
                 Prioritize by expected impact and ease of implementation\n
                 Tone: practical and data-informed.`,
-        categoryId: 5,
-        userId: 2,
+        categoryName: 'Marketing',
+        username: 'System',
         score: 0,
         createdAt: new Date("2026-04-05T12:00:00.000Z")
     }, 
@@ -97,8 +102,8 @@ const prompts = [
         content: `Create a daily productivity checklist focused on achieving 3 hours of uninterrupted deep work:\n
                 Include timed rituals (start/end), environment tips, and quick recovery tactics\n
                 Keep it actionable and simple to follow\n Tone: focused and encouraging.`,
-        categoryId: 6,
-        userId: 2,
+        categoryName: 'Productivity',
+        username: 'Anna',
         score: 0,
         createdAt: new Date("2026-04-06T07:30:00.000Z")
     },
@@ -109,8 +114,8 @@ const prompts = [
                 Cover hierarchy, accessibility, visual clarity, CTAs, and loading performance\n
                 For each item, add one concrete question to ask during a review\n\n
                 Tone: constructive and concise.`,
-        categoryId: 7,
-        userId: 2,
+        categoryName: 'Design',
+        username: 'Anna',
         score: 0,
         createdAt: new Date("2026-04-07T14:20:00.000Z")
     }, 
@@ -122,8 +127,8 @@ const prompts = [
                 Define primary metric, sample size considerations, sanity checks, and stopping rules\n
                 Include how to report results and common pitfalls to avoid\n
                 Tone: precise and practical.`,
-        categoryId: 8,
-        userId: 2,
+        categoryName: 'Data & Analysis',
+        username: 'System',
         score: 0,
         createdAt: new Date("2026-04-08T09:10:00.000Z")
     },
@@ -134,8 +139,8 @@ const prompts = [
                 Acknowledge the issue, ask for necessary details, explain next steps, and offer timelines\n
                 Keep the tone empathetic and professional\n\n
                 Include placeholders for invoice id and dates.`,
-        categoryId: 9,
-        userId: 2,
+        categoryName: 'Customer Support',
+        username: 'System',
         score: 0,
         createdAt: new Date("2026-04-09T16:40:00.000Z")
     },
@@ -146,39 +151,70 @@ const prompts = [
                 Each idea in one sentence\n
                 Focus on utility and differentiation\n\n
                 Tone: creative and actionable.`,
-        categoryId: 11,
-        userId: 1,
+        categoryName: 'Brainstorming',
+        username: 'Anna',
         score: 0,
         createdAt: new Date("2026-04-10T13:55:00.000Z")
     }
 ];
 
-async function main() {
-    for (const category of categories) {
-        await prisma.category.upsert({
-            where: { id: category.id },
-            update: {},
-            create: category,
-        });
-    };
+async function ensureCategory(name: string) {
+  const existing = await prisma.category.findFirst({ where: { name } });
+  if (existing) return existing.id;
+  const created = await prisma.category.create({ data: { name } });
 
+  return created.id;
+}
+
+async function ensureUser(username: string, passwordHash: string) {
+  const existing = await prisma.user.findUnique({ where: { username } });
+  if (existing) return existing.id;
+  const created = await prisma.user.create({ data: { username, passwordHash } });
+
+  return created.id;
+}
+
+async function main() {
+    // create categories
+    const categoryMap = new Map<string, number>();
+    for (const name of categories) {
+        const id = await ensureCategory(name);
+        categoryMap.set(name, id);
+    }
+
+    // create users
+    const userMap = new Map<string, number>();
+    for (const u of users) {
+        const id = await ensureUser(u.username, u.passwordHash);
+        userMap.set(u.username, id);
+    }
+
+    // create prompts (skip if identical prompt exists for same title+user)
     for (const prompt of prompts) {
-        await prisma.prompt.upsert({
-            where: { id: prompt.id },
-            update: {
+        let categoryId = categoryMap.get(prompt.categoryName?.trim());
+        let userId = userMap.get(prompt.username?.trim());
+        
+        if (!categoryId) {
+            throw new Error(`Category not found for prompt "${prompt.title}": ${prompt.categoryName}`);
+        }
+
+        if (!userId) throw new Error(`User not found: ${prompt.username}`);
+
+        const exists = await prisma.prompt.findFirst({
+            where: {
                 title: prompt.title,
-                content: prompt.content,
-                categoryId: prompt.categoryId,
-                userId: prompt.userId,
-                score: prompt.score,
-                createdAt: prompt.createdAt,
+                userId,
             },
-            create: {
-                id: prompt.id,
+        });
+
+        if (exists) continue;
+
+        await prisma.prompt.create({
+            data: {
                 title: prompt.title,
                 content: prompt.content,
-                categoryId: prompt.categoryId,
-                userId: prompt.userId,
+                categoryId,
+                userId,
                 score: prompt.score,
                 createdAt: prompt.createdAt,
             },
