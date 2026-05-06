@@ -60,3 +60,9 @@ npm run prisma:seed
 ## Ports par défaut en dev
 - **frontend** → `http://localhost:4200`
 - **backend**  → `http://localhost:3000`
+
+
+<img width="1282" height="777" alt="auth" src="https://github.com/user-attachments/assets/2486ec8c-7851-4fc1-b14f-c852a96f8432" />
+
+<img width="1282" height="777" alt="prompts" src="https://github.com/user-attachments/assets/293091cf-cce7-4f6a-8fea-942d688cc305" />
+
