@@ -63,9 +63,12 @@ npm run prisma:seed
 
 ## Captures d'écran
 
+Les screenshots montrent l'application en mode développement, thème dark
+
 - Page de connexion
 
 <img width="1282" height="777" alt="auth" src="https://github.com/user-attachments/assets/2486ec8c-7851-4fc1-b14f-c852a96f8432" />
+
 
 - Après la connexion, il est redirigé vers la liste de prompts
 

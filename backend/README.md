@@ -74,5 +74,7 @@ Variables d'environnement utiles :
 ## Notes
 - Les routes de création, mise à jour, suppression et vote sont protégées quand `AUTH_ENABLED=true`.
 
+- Capture d'écran : Interface Swagger de l'API REST
+
 <img width="1282" height="777" alt="api" src="https://github.com/user-attachments/assets/f6f0a779-2320-4b42-b405-eef5cdcfcbef" />
 

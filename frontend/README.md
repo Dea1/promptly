@@ -36,10 +36,15 @@ npm test
 - Le frontend utilise `HttpClient` pour consommer l'API backend.
 - Les routes `prompts/create` et `prompts/:promptId/edit` sont protégées par un guard.
 
+## Captures d'écran
+
+Les screenshots montrent l'application en mode développement, thème light
+
+- Liste des prompts - utilisateur connecté (hana)
 
 <img width="1282" height="777" alt="promptly-sun-mode" src="https://github.com/user-attachments/assets/ce3758bc-f0de-4cec-8d63-4130cdd2c6fc" />
 
-
+- Création d'un prompt - page protegée
 
 <img width="1282" height="777" alt="prompt-create" src="https://github.com/user-attachments/assets/89d78eab-ff1e-44af-8aa9-b462b793f2db" />
 
