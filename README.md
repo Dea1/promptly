@@ -1,15 +1,61 @@
-# Promptly — Monorepo (frontend + backend)
+# Promptly — Monorepo
 
-Petit projet personnel : catalogue de prompts (visualiser, copier, CRUD pour prompts liés à un utilisateur, likes). 
+Petit projet personnel de catalogue de prompts avec création, édition, votes et authentification.
 
-Monorepo contenant deux parties distinctes :
+## Architecture
+Monorepo contenant deux applications indépendantes :
 
-- **frontend** — application client Angular 21
-- **backend**  — API REST NestJS — auth, prompts, votes, categories 
+- **frontend/** — application cliente Angular 21
+- **backend/** — API REST NestJS + Prisma avec authentification JWT, prompts, catégories et votes
 
-## Installer et démarrer chaque partie
-Voir les README dans [frontend/](https://github.com/Dea1/promptly/blob/master/frontend/README.md) et [backend/](https://github.com/Dea1/promptly/blob/master/backend/README.md) pour instructions détaillées.
+## Installation
+Chaque dossier a son propre cycle d'installation et de démarrage :
 
+```bash
+cd backend
+npm install
+
+cd ../frontend
+npm install
+```
+
+## Démarrage en développement
+```bash
+cd backend
+npm run start:dev
+# ou, si vous souhaitez activer l’authentification JWT :
+npm run start:auth:dev
+
+cd ../frontend
+npm start
+```
+
+## Configuration backend
+Variables d'environnement importantes :
+
+- `DATABASE_URL` : connexion PostgreSQL
+- `JWT_SECRET` : secret JWT
+- `AUTH_ENABLED` : `true` pour activer l'authentification, `false` pour mode système
+
+## Base de données locale
+Le backend peut utiliser `backend/docker-compose.yml` pour démarrer une base PostgreSQL de développement :
+
+```bash
+cd backend
+docker compose up -d
+```
+
+## Initialisation de données
+Le backend propose un script de seed pour insérer des données de démarrage :
+
+```bash
+cd backend
+npm run prisma:seed
+```
+
+## Liens utiles
+- `./frontend/README.md` — mode d'emploi frontend
+- `./backend/README.md` — mode d'emploi backend
 
 ## Ports par défaut en dev
 - **frontend** → `http://localhost:4200`
