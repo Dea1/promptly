@@ -9,7 +9,7 @@ import { UserEntity } from 'src/storage/storage.types';
 import { JwtService } from '@nestjs/jwt';
 import { Request } from 'express';
 import { JwtPayload } from './jwt.strategy';
-import { PrismaService } from 'src/prisma.service';
+import { PrismaService } from 'src/storage/prisma.service';
 
 @Injectable()
 export class AuthService {

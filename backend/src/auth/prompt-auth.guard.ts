@@ -2,7 +2,7 @@ import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
 import { JwtAuthGuard } from './jwt-auth.guard';
 import type { Request } from 'express';
 import { UserEntity } from 'src/storage/storage.types';
-import { PrismaService } from 'src/prisma.service';
+import { PrismaService } from 'src/storage/prisma.service';
 
 const SYSTEM_USER_ID = 1;
 const SYSTEM_USER_PASSWORD_HASH = 'system';

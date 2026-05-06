@@ -3,7 +3,7 @@ import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy, type StrategyOptions } from 'passport-jwt';
 import type { Request } from 'express';
 import { UserEntity } from '../storage/storage.types';
-import { PrismaService } from 'src/prisma.service';
+import { PrismaService } from 'src/storage/prisma.service';
 
 type JwtFromRequestFunction = (
   req: (Request & { cookies?: { token?: string } }) | undefined,

@@ -27,7 +27,7 @@ import { AuthService } from 'src/auth/auth.service';
 import type { Request as ExpressRequest } from 'express';
 import { PromptAuthGuard } from 'src/auth/prompt-auth.guard';
 import { CurrentUser } from 'src/auth/current-user.decorator';
-import { PrismaService } from 'src/prisma.service';
+import { PrismaService } from 'src/storage/prisma.service';
 import type { Category, Prompt, User } from 'generated/prisma/browser';
 
 export interface PromptWithCategoryDto {
