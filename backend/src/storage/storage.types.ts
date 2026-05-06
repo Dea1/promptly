@@ -13,13 +13,6 @@ export interface PromptEntity {
   createdAt: string | Date;
 }
 
-export interface DbSchema {
-  categories: CategoryEntity[];
-  prompts: PromptEntity[];
-  users: UserEntity[];
-  votes: VoteEntity[];
-}
-
 export interface UserEntity {
   id: number;
   username: string;
